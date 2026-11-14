@@ -1,6 +1,6 @@
 import { FormEvent, MouseEvent, useEffect, useMemo, useRef, useState } from "react";
-
-type SkillCategory = "Programming" | "AI & Machine Learning" | "Engineering" | "Tools";
+import { JediTrainingGrounds } from "./components/skills/JediTrainingGrounds";
+import "./components/skills/skills.css";
 
 const navItems = [
   ["01", "HOME", "home"],
@@ -12,37 +12,6 @@ const navItems = [
   ["07", "ACADEMY", "education"],
   ["08", "TRANSMIT", "contact"],
 ];
-
-const skillData: Record<SkillCategory, { name: string; use: string }[]> = {
-  Programming: [
-    { name: "Python", use: "Machine learning models, data processing and a CLI library system." },
-    { name: "C++", use: "Object-oriented programming and data structures & algorithms." },
-    { name: "C", use: "Procedural programming foundations." },
-    { name: "Java", use: "Programming language foundations." },
-    { name: "JavaScript", use: "Software development and web foundations." },
-  ],
-  "AI & Machine Learning": [
-    { name: "Scikit-learn", use: "Classification and multiple linear regression workflows." },
-    { name: "Logistic Regression", use: "Iris flower classification." },
-    { name: "Linear Regression", use: "Salary and car price prediction." },
-    { name: "Data Preprocessing", use: "Feature selection, scaling and train-test preparation." },
-    { name: "Model Evaluation", use: "MAE, MSE, R² and classification accuracy evaluation." },
-  ],
-  Engineering: [
-    { name: "Django", use: "Backend web application development." },
-    { name: "Django REST Framework", use: "REST API development." },
-    { name: "Pandas", use: "Tabular data processing and persistent CSV workflows." },
-    { name: "Agile Development", use: "Iterative software development practice." },
-    { name: "OOP & DSA", use: "Structured problem solving and algorithm design." },
-  ],
-  Tools: [
-    { name: "MySQL", use: "Relational database management." },
-    { name: "PostgreSQL", use: "Relational database development." },
-    { name: "Git & GitHub", use: "Version control and code collaboration." },
-    { name: "Google Colab", use: "Machine learning experimentation." },
-    { name: "VS Code", use: "Primary development environment." },
-  ],
-};
 
 const projects = [
   {
@@ -302,11 +271,8 @@ function App() {
   const [intro, setIntro] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [activeSkill, setActiveSkill] = useState<SkillCategory>("Programming");
-  const [selectedSkill, setSelectedSkill] = useState(0);
   const [activeProject, setActiveProject] = useState(0);
   const [formStatus, setFormStatus] = useState("");
-  const [holocronTilt, setHolocronTilt] = useState({ x: -8, y: 18 });
   const [timelineCategory, setTimelineCategory] = useState<string>("ALL");
   const [expandedTimeline, setExpandedTimeline] = useState<Record<string, boolean>>({
     "tl-01": true,
@@ -429,14 +395,6 @@ function App() {
     setExpandedTimeline((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleHolocron = (event: MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    setHolocronTilt({
-      x: ((event.clientY - rect.top) / rect.height - 0.5) * -22,
-      y: ((event.clientX - rect.left) / rect.width - 0.5) * 32,
-    });
-  };
-
   const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -449,7 +407,6 @@ function App() {
   };
 
   const project = projects[activeProject];
-  const skill = skillData[activeSkill][selectedSkill] ?? skillData[activeSkill][0];
 
   return (
     <div className={`app ${darkSide ? "sith" : "jedi"}`}>
@@ -724,77 +681,21 @@ function App() {
         <section id="skills" className="section skills-section">
           <SectionHeading
             index="03"
-            eyebrow="FORCE ABILITIES // TECHNICAL MATRIX"
-            title="THE HOLOCRON"
-            accent="OF ABILITIES"
-            copy="Select a Holocron face to reveal verified technologies and where they have been applied."
+            eyebrow="JEDI TEMPLE // TECHNICAL DISCIPLINES"
+            title="THE JEDI"
+            accent="TRAINING GROUNDS"
+            copy="Explore the technologies, disciplines and engineering capabilities behind my journey."
           />
-          <div className="skills-layout">
-            <div
-              className="holocron-stage"
-              onMouseMove={handleHolocron}
-              onMouseLeave={() => setHolocronTilt({ x: -8, y: 18 })}
-            >
-              <div className="orbit-label o1">PROGRAMMING</div>
-              <div className="orbit-label o2">MACHINE LEARNING</div>
-              <div className="orbit-label o3">ENGINEERING</div>
-              <div className="holocron-orbits" />
-              <div
-                className="holocron"
-                style={{ transform: `rotateX(${holocronTilt.x}deg) rotateY(${holocronTilt.y}deg)` }}
-              >
-                <div className="holo-face front">P</div>
-                <div className="holo-face back">AI</div>
-                <div className="holo-face left">DB</div>
-                <div className="holo-face right">DEV</div>
-                <div className="holo-face top">+</div>
-                <div className="holo-face bottom">+</div>
-              </div>
-              <span className="holo-instruction">
-                MOVE POINTER TO ROTATE // SELECT A FORCE PATH
-              </span>
-            </div>
-            <div className="skill-console">
-              <div className="skill-tabs" role="tablist" aria-label="Skill categories">
-                {(Object.keys(skillData) as SkillCategory[]).map((category, index) => (
-                  <button
-                    role="tab"
-                    aria-selected={activeSkill === category}
-                    key={category}
-                    className={activeSkill === category ? "active" : ""}
-                    onClick={() => {
-                      setActiveSkill(category);
-                      setSelectedSkill(0);
-                    }}
-                  >
-                    <small>0{index + 1}</small>
-                    <span>{category}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="skill-display">
-                <div className="skill-list">
-                  {skillData[activeSkill].map((item, index) => (
-                    <button
-                      key={item.name}
-                      className={selectedSkill === index ? "active" : ""}
-                      onClick={() => setSelectedSkill(index)}
-                    >
-                      <i>{item.name.slice(0, 2).toUpperCase()}</i>
-                      <span>{item.name}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className="skill-detail">
-                  <span>ABILITY RECORD // ACTIVE</span>
-                  <div className="skill-glyph">{skill.name.slice(0, 2).toUpperCase()}</div>
-                  <h3>{skill.name}</h3>
-                  <p>{skill.use}</p>
-                  <small>VERIFIED FROM SUPPLIED RESUME</small>
-                </div>
-              </div>
-            </div>
-          </div>
+          <JediTrainingGrounds
+            soundOn={soundOn}
+            onNavigateToProjects={(projectId) => {
+              const projIdx = projects.findIndex((p) => p.id === projectId);
+              if (projIdx !== -1) {
+                setActiveProject(projIdx);
+                scrollTo("projects");
+              }
+            }}
+          />
         </section>
 
         <section id="projects" className="section projects-section">

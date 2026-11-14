@@ -1,0 +1,1902 @@
+/* ==========================================================================
+   JEDI TRAINING GROUNDS // SKILLS SECTION STYLING
+   ========================================================================== */
+
+.jedi-training-grounds-wrapper {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Exploration Progress Tracker
+   -------------------------------------------------------------------------- */
+.jt-progress-tracker {
+  background: rgba(4, 18, 30, 0.75);
+  border: 1px solid var(--line);
+  padding: 18px 24px;
+  margin-bottom: 35px;
+  position: relative;
+  backdrop-filter: blur(8px);
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.jt-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.jt-progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jt-progress-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.jt-progress-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseBeacon 2s infinite ease-in-out;
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.jt-progress-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.jt-progress-heading {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.jt-accent-text {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.jt-progress-percent {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.jt-progress-badge {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}
+
+.jt-status-complete {
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.1);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.jt-status-active {
+  color: var(--accent);
+  border: 1px solid var(--line);
+  background: var(--accent-dim);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.jt-progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.jt-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--accent-bright));
+  box-shadow: 0 0 10px var(--accent);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.jt-progress-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.jt-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 24, 38, 0.6);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 2px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.jt-progress-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-dim);
+}
+
+.jt-progress-pill.explored {
+  border-color: rgba(95, 213, 250, 0.4);
+  color: var(--text);
+}
+
+.jt-progress-pill.current {
+  border-color: var(--accent-bright);
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-dim);
+}
+
+.jt-pill-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.jt-pill-status {
+  font-weight: 700;
+}
+
+.jt-progress-disclaimer {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   View Transitions
+   -------------------------------------------------------------------------- */
+.jt-view-container {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.view-transitioning {
+  opacity: 0.4;
+  transform: scale(0.995);
+  pointer-events: none;
+}
+
+.view-ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   Main Chamber Overview View
+   -------------------------------------------------------------------------- */
+.jt-chamber-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.jt-overview-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.jt-overview-holo-marker {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+}
+
+.holo-reticle-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--accent);
+  border-radius: 50%;
+  animation: rotateReticle 12s linear infinite;
+}
+
+@keyframes rotateReticle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.holo-reticle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-bright);
+}
+
+.jt-overview-title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.jt-overview-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Five Portals Grid */
+.jt-portals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.jt-portal-card {
+  position: relative;
+  background: rgba(6, 19, 32, 0.72);
+  border: 1px solid var(--line);
+  padding: 24px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.jt-portal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--portal-accent, var(--accent));
+  opacity: 0.6;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.jt-portal-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--portal-accent, var(--accent));
+  background: rgba(8, 28, 48, 0.88);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(88, 215, 255, 0.12);
+}
+
+.jt-portal-card:hover::before {
+  opacity: 1;
+  height: 3px;
+}
+
+.portal-frame .portal-corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--line);
+  border-style: solid;
+}
+
+.portal-corner.c-tl { top: 3px; left: 3px; border-width: 1px 0 0 1px; }
+.portal-corner.c-tr { top: 3px; right: 3px; border-width: 1px 1px 0 0; }
+.portal-corner.c-bl { bottom: 3px; left: 3px; border-width: 0 0 1px 1px; }
+.portal-corner.c-br { bottom: 3px; right: 3px; border-width: 0 1px 1px 0; }
+
+.portal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.portal-num {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--portal-accent, var(--accent));
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.portal-status-badge {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.portal-visited .portal-status-badge {
+  color: #22c55e;
+}
+
+.portal-visual-stage {
+  position: relative;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.03), transparent 70%);
+}
+
+.portal-holo-aura {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--portal-accent, var(--accent));
+  filter: blur(24px);
+  opacity: 0.18;
+  transition: opacity 0.3s ease;
+}
+
+.jt-portal-card:hover .portal-holo-aura {
+  opacity: 0.35;
+}
+
+/* Portal Icon Previews */
+.portal-holo-icon-stage {
+  position: relative;
+  z-index: 2;
+}
+
+/* Lightsaber Preview */
+.portal-preview-lightsaber {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mini-saber-hilt {
+  width: 8px;
+  height: 20px;
+  background: #cbd5e1;
+  border: 1px solid #475569;
+  border-radius: 1px;
+}
+
+.mini-saber-blade {
+  width: 4px;
+  height: 48px;
+  background: #ffffff;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 12px #22c55e, 0 0 24px #22c55e;
+  animation: miniBladeHum 1.8s infinite ease-in-out;
+}
+
+@keyframes miniBladeHum {
+  0%, 100% { opacity: 0.9; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.05); }
+}
+
+/* Neural Matrix Preview */
+.portal-preview-neural {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.portal-preview-neural .neural-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.portal-preview-neural .n1 { top: 6px; left: 10px; }
+.portal-preview-neural .n2 { top: 12px; right: 10px; }
+.portal-preview-neural .n3 { bottom: 10px; left: 14px; }
+.portal-preview-neural .n4 { bottom: 8px; right: 8px; }
+
+/* Droid Preview */
+.portal-preview-droid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+}
+
+.mini-droid-dome {
+  width: 32px;
+  height: 16px;
+  border: 1.5px solid #00e5ff;
+  border-radius: 16px 16px 0 0;
+  background: rgba(0, 229, 255, 0.15);
+}
+
+.mini-droid-torso {
+  width: 34px;
+  height: 26px;
+  border: 1.5px solid #00e5ff;
+  margin-top: 2px;
+  background: rgba(0, 229, 255, 0.08);
+}
+
+/* Destroyer Bridge Preview */
+.portal-preview-bridge {
+  position: relative;
+  width: 60px;
+  height: 40px;
+}
+
+.mini-destroyer-hull {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: rgba(99, 102, 241, 0.2);
+  border: 1.5px solid #6366f1;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.mini-destroyer-bridge {
+  position: absolute;
+  top: 4px;
+  left: 24px;
+  width: 12px;
+  height: 10px;
+  border: 1px solid #6366f1;
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Armoury Preview */
+.portal-preview-armour {
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 10px rgba(245, 158, 11, 0.2);
+}
+
+.mini-beskar-plate {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #f59e0b;
+}
+
+.portal-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-code {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.portal-title {
+  margin: 0 0 3px;
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.portal-subtitle {
+  font-size: 11px;
+  color: var(--portal-accent, var(--accent));
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.portal-lore-sub {
+  font-family: var(--mono);
+  font-size: 7px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.portal-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.portal-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 7.5px;
+}
+
+.portal-tech-count {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.portal-enter-action {
+  color: var(--portal-accent, var(--accent));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: transform 0.2s ease;
+}
+
+.jt-portal-card:hover .portal-enter-action {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   Dedicated Discipline View Navigation
+   -------------------------------------------------------------------------- */
+.jt-active-discipline-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.jt-discipline-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 12px 18px;
+  background: rgba(5, 17, 26, 0.85);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.jt-back-button {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jt-back-button:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 10px var(--accent-dim);
+}
+
+.jt-discipline-quick-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jt-quick-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jt-quick-tab:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.jt-quick-tab.active {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.quick-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Chamber Headline */
+.jt-discipline-chamber {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.jt-chamber-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jt-chamber-code {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+}
+
+.jt-chamber-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.jt-chamber-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 820px;
+}
+
+.jt-chamber-lore-hint {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--accent-bright);
+  letter-spacing: 0.12em;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   DISCIPLINE 01: THE FORCE (LIGHTSABERS)
+   -------------------------------------------------------------------------- */
+.the-force-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.lightsaber-rack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lightsaber-station {
+  background: rgba(5, 17, 26, 0.75);
+  border: 1px solid var(--line);
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.lightsaber-station:hover {
+  border-color: rgba(95, 213, 250, 0.4);
+  background: rgba(8, 25, 40, 0.85);
+}
+
+.lightsaber-station.ignited {
+  border-color: var(--blade-color, var(--accent));
+  background: rgba(8, 28, 48, 0.9);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.02);
+}
+
+.lightsaber-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.lightsaber-logo {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.lightsaber-text {
+  flex: 1;
+}
+
+.lightsaber-name {
+  display: block;
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.lightsaber-lore-tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.lightsaber-status-indicator {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  color: #000;
+  font-weight: 700;
+}
+
+.lightsaber-assembly {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 26px;
+}
+
+/* Lightsaber Hilt */
+.lightsaber-hilt {
+  display: flex;
+  align-items: center;
+  width: 72px;
+  height: 16px;
+  background: #334155;
+  border: 1px solid #64748b;
+  position: relative;
+  z-index: 3;
+  box-shadow: inset 0 0 4px #000;
+}
+
+.hilt-emitter {
+  width: 10px;
+  height: 18px;
+  background: #1e293b;
+  border-right: 1px solid #94a3b8;
+}
+
+.hilt-ring {
+  width: 3px;
+  height: 16px;
+  background: #cbd5e1;
+}
+
+.hilt-body {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 4px;
+}
+
+.hilt-grip-ridges {
+  width: 24px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #0f172a, #0f172a 2px, #475569 2px, #475569 4px);
+}
+
+.hilt-kyber-crystal {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.hilt-pommel {
+  width: 8px;
+  height: 14px;
+  background: #0f172a;
+  border-left: 1px solid #475569;
+}
+
+/* Lightsaber Blade */
+.lightsaber-blade {
+  flex: 1;
+  position: relative;
+  height: 10px;
+  margin-left: -2px;
+  transform-origin: left center;
+  transform: scaleX(0.02);
+  opacity: 0.2;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.blade-active {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.blade-core {
+  position: absolute;
+  inset: 2px 0;
+  background: #ffffff;
+  border-radius: 0 6px 6px 0;
+  z-index: 2;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.blade-plasma-aura {
+  position: absolute;
+  inset: -3px 0;
+  background: var(--blade-color, #22c55e);
+  border-radius: 0 8px 8px 0;
+  filter: blur(5px);
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.blade-tip {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 12px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 0 50% 50% 0;
+  box-shadow: 0 0 12px var(--blade-color, #22c55e);
+  z-index: 3;
+}
+
+.blade-energy-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blade-energy-particles .spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px var(--blade-color, #22c55e);
+  animation: sparkFlicker 0.6s infinite alternate ease-in-out;
+}
+
+.spark.s1 { top: -6px; left: 30%; animation-delay: 0.1s; }
+.spark.s2 { bottom: -6px; left: 60%; animation-delay: 0.3s; }
+.spark.s3 { top: -4px; left: 85%; animation-delay: 0.2s; }
+
+@keyframes sparkFlicker {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.4; }
+  100% { transform: translateY(-4px) scale(1.2); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   DISCIPLINE 02: FORCE MASTERY (NEURAL NETWORK)
+   -------------------------------------------------------------------------- */
+.force-mastery-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.neural-canvas-container {
+  position: relative;
+  background: rgba(4, 16, 26, 0.85);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.neural-overlay-badge {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 5;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(4, 20, 32, 0.75);
+  padding: 4px 8px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.neural-canvas-stage {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  min-height: 420px;
+  max-height: 420px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.neural-canvas-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.neural-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.neural-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(6, 20, 30, 0.6);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 2px;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  transition: all 0.2s ease;
+}
+
+.neural-pill:hover,
+.neural-pill.active {
+  border-color: var(--pill-color, var(--accent));
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.neural-pill .pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pill-color, var(--accent));
+}
+
+/* --------------------------------------------------------------------------
+   DISCIPLINE 03: DROID ENGINEERING (ASTROMECH WORKSTATION)
+   -------------------------------------------------------------------------- */
+.droid-engineering-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.droid-workstation-panel {
+  background: rgba(5, 17, 26, 0.8);
+  border: 1px solid var(--line);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.workstation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.workstation-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: #00e5ff;
+  letter-spacing: 0.12em;
+}
+
+.workstation-serial {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.droid-blueprint-stage {
+  position: relative;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.05), transparent 70%);
+  border: 1px dashed rgba(0, 229, 255, 0.2);
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.blueprint-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 25px 25px;
+  pointer-events: none;
+}
+
+.blueprint-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #00e5ff;
+  box-shadow: 0 0 12px #00e5ff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scanning-active .blueprint-scan-line {
+  opacity: 1;
+  animation: blueprintScan 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes blueprintScan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.droid-schematic-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  cursor: pointer;
+}
+
+.blueprint-part {
+  cursor: pointer;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.blueprint-part.highlighted {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.blueprint-part.dimmed {
+  opacity: 0.35;
+}
+
+.blueprint-part:hover {
+  opacity: 1;
+}
+
+.droid-layer-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.layer-btn {
+  background: rgba(6, 20, 30, 0.6);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 8px 6px;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.layer-btn:hover,
+.layer-btn.active {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.layer-btn.frontend.active { border-color: #00e5ff; }
+.layer-btn.backend.active { border-color: #10b981; }
+.layer-btn.protocols.active { border-color: #8b5cf6; }
+
+.droid-tech-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.droid-tech-chip {
+  background: rgba(6, 20, 32, 0.65);
+  border: 1px solid var(--line);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.droid-tech-chip:hover {
+  border-color: var(--tech-accent, var(--accent));
+  background: rgba(8, 28, 44, 0.8);
+}
+
+.droid-tech-chip.selected {
+  border-color: var(--tech-accent, var(--accent));
+  background: rgba(8, 28, 44, 0.9);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+}
+
+.chip-icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+}
+
+.chip-info {
+  flex: 1;
+}
+
+.chip-name {
+  display: block;
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.chip-category {
+  display: block;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: var(--muted);
+}
+
+.chip-status-mark {
+  color: var(--tech-accent, var(--accent));
+  font-size: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   DISCIPLINE 04: GALACTIC ENGINEERING (STAR DESTROYER BRIDGE)
+   -------------------------------------------------------------------------- */
+.galactic-engineering-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.command-bridge-console {
+  background: rgba(5, 17, 26, 0.8);
+  border: 1px solid var(--line);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bridge-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bridge-telemetry-tag {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: #6366f1;
+  letter-spacing: 0.14em;
+}
+
+.bridge-hull-integrity {
+  display: flex;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.bridge-bus-rate {
+  color: #6366f1;
+}
+
+.tactical-bus-bar {
+  display: flex;
+  gap: 4px;
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bus-pulse-line {
+  flex: 1;
+  background: #6366f1;
+  animation: busPulse 2s infinite ease-in-out;
+}
+
+.bus-pulse-line.p1 { animation-delay: 0s; }
+.bus-pulse-line.p2 { animation-delay: 0.4s; }
+.bus-pulse-line.p3 { animation-delay: 0.8s; }
+
+@keyframes busPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.ship-systems-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.ship-system-card {
+  background: rgba(6, 20, 32, 0.7);
+  border: 1px solid var(--line);
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ship-system-card:hover {
+  border-color: var(--sys-color, var(--accent));
+  background: rgba(10, 30, 48, 0.85);
+}
+
+.ship-system-card.system-online {
+  border-color: var(--sys-color, var(--accent));
+  background: rgba(10, 32, 52, 0.9);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.15);
+}
+
+.sys-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sys-subsystem-id {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.sys-status-badge {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: #22c55e;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sys-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.sys-body {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sys-icon-container {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.sys-info {
+  flex: 1;
+}
+
+.sys-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 13.5px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.sys-lore-tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: var(--sys-color, var(--accent));
+  margin-top: 2px;
+  letter-spacing: 0.08em;
+}
+
+.sys-category-label {
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.sys-telemetry-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.telemetry-bar-unit {
+  width: 14px;
+  height: 4px;
+  background: var(--sys-color, var(--accent));
+  opacity: 0.4;
+  border-radius: 1px;
+  animation: jitterBar 1.5s infinite ease-in-out;
+}
+
+.telemetry-bar-unit.b1 { animation-delay: 0.1s; }
+.telemetry-bar-unit.b2 { animation-delay: 0.3s; }
+.telemetry-bar-unit.b3 { animation-delay: 0.2s; }
+.telemetry-bar-unit.b4 { animation-delay: 0.4s; }
+.telemetry-bar-unit.b5 { animation-delay: 0.15s; }
+
+@keyframes jitterBar {
+  0%, 100% { height: 4px; opacity: 0.3; }
+  50% { height: 8px; opacity: 0.9; }
+}
+
+.telemetry-ping {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 7px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   DISCIPLINE 05: MANDALORIAN ARMOURY (BESKAR FORGE)
+   -------------------------------------------------------------------------- */
+.mandalorian-armoury-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.armoury-rack-vault {
+  background: rgba(18, 14, 10, 0.8);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.armoury-vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vault-stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.beskar-ingot-mark {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #f59e0b;
+  letter-spacing: 0.16em;
+}
+
+.vault-forge-tag {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.vault-creed {
+  font-family: var(--display);
+  font-size: 11px;
+  color: #f59e0b;
+  letter-spacing: 0.14em;
+}
+
+.armoury-scan-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.armoury-laser-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #f59e0b;
+  box-shadow: 0 0 12px #f59e0b;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.laser-scanning .armoury-laser-beam {
+  opacity: 1;
+  animation: laserSweep 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes laserSweep {
+  0% { left: 0; }
+  100% { left: 100%; }
+}
+
+.equipment-slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gear-slot-card {
+  background: rgba(28, 22, 16, 0.65);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gear-slot-card:hover {
+  border-color: #f59e0b;
+  background: rgba(40, 30, 20, 0.85);
+  transform: translateX(4px);
+}
+
+.gear-slot-card.slot-equipped {
+  border-color: #f59e0b;
+  background: rgba(45, 34, 22, 0.95);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.15);
+}
+
+.gear-slot-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #f59e0b;
+  width: 20px;
+}
+
+.gear-icon-well {
+  width: 36px;
+  height: 36px;
+  border: 1px solid;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.gear-info {
+  flex: 1;
+}
+
+.gear-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.gear-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 14.5px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.gear-tier-badge {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+}
+
+.gear-lore-designation {
+  display: block;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+.gear-selection-marker {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.marker-equipped {
+  color: #f59e0b;
+  font-weight: 700;
+  border: 1px solid #f59e0b;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.marker-standby {
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   TECHNOLOGY DETAIL PANEL
+   -------------------------------------------------------------------------- */
+.jt-detail-panel {
+  background: rgba(5, 17, 26, 0.88);
+  border: 1px solid var(--line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 90px;
+}
+
+.jt-detail-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.jt-detail-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.jt-detail-discipline-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jt-detail-close-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jt-detail-close-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.jt-detail-title-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.jt-detail-logo-wrapper {
+  width: 48px;
+  height: 48px;
+  border: 1px solid;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.jt-detail-title-text {
+  flex: 1;
+}
+
+.jt-detail-lore {
+  display: block;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.jt-detail-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.jt-detail-category-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.jt-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jt-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jt-detail-section-title {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jt-detail-description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.jt-detail-app-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jt-detail-app-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.jt-app-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.jt-detail-projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jt-detail-project-card {
+  background: rgba(6, 20, 32, 0.7);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jt-project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jt-project-id-badge {
+  font-family: var(--mono);
+  font-size: 8px;
+  border: 1px solid;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.jt-project-role {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+}
+
+.jt-project-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.jt-project-summary {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.jt-project-jump-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-align: left;
+  margin-top: 4px;
+  transition: color 0.2s ease;
+}
+
+.jt-project-jump-link:hover {
+  color: var(--accent-bright);
+}
+
+.jt-detail-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.jt-footer-verified {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVENESS (TABLET & MOBILE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .jt-portals-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .the-force-grid,
+  .force-mastery-grid,
+  .droid-engineering-grid,
+  .galactic-engineering-grid,
+  .mandalorian-armoury-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jt-detail-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .jt-portals-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .jt-portal-card {
+    padding: 18px 14px;
+  }
+
+  .jt-progress-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .droid-tech-chips-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ship-systems-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .droid-layer-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jt-discipline-quick-switch {
+    display: none;
+  }
+
+  .neural-canvas-container {
+    height: auto;
+    max-height: none;
+  }
+
+  .neural-canvas-stage {
+    height: 360px;
+    min-height: 360px;
+    max-height: 360px;
+  }
+}
