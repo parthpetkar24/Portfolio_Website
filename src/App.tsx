@@ -29,7 +29,7 @@ const honours = [
   {
     type: "ACADEMIC DISTINCTION",
     title: "University Rank 1",
-    detail: "10.0 / 10.0 CGPA, Semesters 1–3 · 2026",
+    detail: "9.89 / 10.0 CGPA, Pimpri Chinchwad University · 2026",
     seal: "I",
   },
   {
@@ -279,7 +279,7 @@ function App() {
           <div className="intro-stars" />
           <div className="ship-silhouette">◆</div>
           <div className="intro-copy">
-            <span>GALACTIC ARCHIVE // IDENTITY LINK</span>
+            {/* <span>GALACTIC ARCHIVE // IDENTITY LINK</span> */}
             <strong>TRANSMISSION FOUND</strong>
           </div>
           <button className="skip-intro" onClick={() => setIntro(false)}>
@@ -296,10 +296,10 @@ function App() {
 
       <header className="topbar">
         <button className="brand" onClick={() => scrollTo("home")} aria-label="Go to home">
-          <span className="brand-mark">P</span>
+          
           <span>
-            <b>GALACTIC ARCHIVES</b>
-            <small>PARTH PETKAR // PORTFOLIO</small>
+            <b>PARTH PETKAR</b>
+            <small>PORTFOLIO</small>
           </span>
         </button>
         <nav className={`nav ${menuOpen ? "open" : ""}`} aria-label="Primary navigation">
@@ -321,9 +321,9 @@ function App() {
             aria-pressed={darkSide}
           >
             <span />
-            {darkSide ? "SITH" : "JEDI"}
+            {darkSide ? "RED" : "BLUE"}
           </button>
-          <button
+          {/* <button
             className="icon-button sound"
             onClick={() => {
               if (!soundOn) playInterfaceTone(true);
@@ -333,7 +333,7 @@ function App() {
           >
             <Icon name="volume" />
             <i className={!soundOn ? "muted" : ""} />
-          </button>
+          </button> */}
           <button
             className="menu-button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -415,7 +415,7 @@ function App() {
                     GitHub
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/parth-petkar-a1b772324"
+                    href="https://www.linkedin.com/in/parth-v-petkar"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -452,11 +452,11 @@ function App() {
               </div>
             </div>
             <div className="identity-card">
-              <span>IDENTITY / 001</span>
+              <span>IDENTITY</span>
               <strong>9.89</strong>
               <small>CGPA · B.TECH AI/ML</small>
             </div>
-            <div className="hero-index">01 / 08</div>
+            {/* <div className="hero-index">01 / 08</div> */}
           </div>
 
           <a
@@ -474,40 +474,36 @@ function App() {
 
         <section id="about" className="section archive-section">
           <SectionHeading
-            index="02"
-            eyebrow="JEDI ARCHIVES // CLASSIFIED ENTRY"
-            title="THE MIND BEHIND"
-            accent="THE MISSION"
-            copy="A record of curiosity, discipline and an enduring drive to turn complex algorithms into useful systems."
+            index=""
+            eyebrow=""
+            title="ABOUT"
+            accent="ME"
+            copy=""
           />
           <div className="archive-layout">
             <div className="archive-photo">
               <div className="photo-rings" />
               <img src="/parth-petkar.png" alt="" loading="lazy" />
-              <div className="photo-label">ARCHIVE PORTRAIT // VERIFIED</div>
+              {/* <div className="photo-label">ARCHIVE PORTRAIT // VERIFIED</div> */}
             </div>
             <div className="archive-copy">
               <span className="data-label">PERSONAL RECORD // DECRYPTED</span>
               <p className="lead">
-                I’m a Computer Science undergraduate specializing in{" "}
-                <em>Artificial Intelligence and Machine Learning</em>, driven by the challenge of
-                creating software that can reason with data.
+                Computer Science undergraduate specializing in {" "}
+                <em>Artificial Intelligence & Machine Learning (9.89 CGPA, University Ranker)</em>, with hands-on experience designing and deploying full-stack AI systems.
               </p>
               <p>
-                My work spans machine learning models and practical software—from classification and
-                regression pipelines to structured Python systems. Strong analytical thinking,
-                problem solving and curiosity guide how I approach each build.
+                 My work spans the full AI/ML development lifecycle - from data preprocessing and model training to deployment - including projects like CNN-based image classifiers, predictive ML models, and LangChain-powered RAG chatbots backed by PostgreSQL/pgvector, taken from prototype to fully deployed, production-style applications.
               </p>
-              <div className="philosophy">
-                <span>DEVELOPMENT PHILOSOPHY</span>
-                <blockquote>
-                  “Understand the system. Test the assumptions. Build for the real world.”
-                </blockquote>
-              </div>
+              <br></br>
+              <p>
+                Proficient in Python, PyTorch, Scikit-learn, FastAPI, Django, and React, with a strong foundation in data structures, algorithms, and database systems. I've applied these skills through internships at Infotact Solutions,IEEE EMBS Pune and SyntecxHub, and through independent projects covering Deep Learning, Computer Vision, Agentic AI, and SQL query optimization tools.
+              </p>
+              <br></br>
               <div className="archive-facts">
                 <div>
                   <small>ACADEMIC SIGNAL</small>
-                  <b>10.0 / 10.0 CGPA</b>
+                  <b>9.89 / 10.0 CGPA</b>
                 </div>
                 <div>
                   <small>CURRENT PATH</small>
@@ -544,10 +540,10 @@ function App() {
 
         <section id="skills" className="section skills-section">
           <SectionHeading
-            index="03"
-            eyebrow="JEDI TEMPLE // TECHNICAL DISCIPLINES"
-            title="THE JEDI"
-            accent="TRAINING GROUNDS"
+            index=""
+            eyebrow=""
+            title="THE"
+            accent="SKILLS"
             copy="Explore the technologies, disciplines and engineering capabilities behind my journey."
           />
           <JediTrainingGrounds
@@ -573,11 +569,11 @@ function App() {
 
         <section id="projects" className="section projects-section">
           <SectionHeading
-            index="04"
-            eyebrow="GALACTIC MISSIONS // FIELD OPERATIONS"
-            title="SELECTED"
-            accent="MISSIONS"
-            copy="Navigate the system map and open a classified mission record across planetary sectors."
+            index=""
+            eyebrow=""
+            title="DEVELOPED"
+            accent="PROJECTS"
+            copy="Explore the Projects developed over the years with different technologies."
           />
 
           {/* Galaxy Astrogation Sector Selector */}
@@ -585,7 +581,7 @@ function App() {
             <div className="galaxy-selector-header">
               <span className="galaxy-selector-tag">
                 <span className="galaxy-beacon-dot" />
-                ASTROGATION CHART // SELECT GALAXY CLUSTER
+                SELECT PROJECT ACCORDING TO TECHNOLOGY/DOMAIN
               </span>
               <span className="galaxy-sector-status">
                 ACTIVE SECTOR: <b>{currentGalaxy.sectorCode}</b>
@@ -664,7 +660,7 @@ function App() {
             <article className="mission-brief">
               <div className="scanner" />
               <header>
-                <span>CLASSIFIED MISSION BRIEF // {currentGalaxy.shortName}</span>
+                <span>{currentGalaxy.shortName}</span>
                 <b>{project.id}</b>
               </header>
               <div className="mission-title">
@@ -754,21 +750,21 @@ function App() {
 
         <section id="experience" className="section experience-section">
           <SectionHeading
-            index="05"
-            eyebrow="CHRONICLE OF SERVICE // SECTOR INTERNSHIPS"
-            title="INTERNSHIP"
-            accent="EXPEDITIONS"
-            copy="A chronological astrogation roadmap of industry and research internships, engineering production systems and AI telemetry."
+            index=""
+            eyebrow=""
+            title="GAINED"
+            accent="EXPERIENCE"
+            copy="A chronological roadmap of industry and research internships, engineering production systems and AI telemetry."
           />
           <InternshipRoadmap playSound={() => playInterfaceTone()} />
         </section>
 
         <section id="achievements" className="section honours-section">
           <SectionHeading
-            index="06"
-            eyebrow="JEDI HONOURS // VERIFIED RECOGNITION"
-            title="MARKS OF"
-            accent="DISTINCTION"
+            index=""
+            eyebrow=""
+            title="ACHIEVEMENTS"
+            accent="OVER THE YEARS"
             copy="Academic achievements, competition recognition and completed learning paths."
           />
           <div className="honours-layout">
@@ -787,13 +783,13 @@ function App() {
             <div className="certificates">
               <header>
                 <span>CERTIFICATION ARCHIVE</span>
-                <small>04 RECORDS</small>
+                {/* <small>04 RECORDS</small> */}
               </header>
               {certificates.map((certificate, index) => (
                 <div key={certificate}>
                   <span>0{index + 1}</span>
                   <p>{certificate}</p>
-                  <i>VERIFIED ENTRY</i>
+                  {/* <i>VERIFIED ENTRY</i> */}
                 </div>
               ))}
             </div>
@@ -802,15 +798,15 @@ function App() {
 
         <section id="education" className="section education-section">
           <SectionHeading
-            index="07"
-            eyebrow="JEDI ACADEMY // ACADEMIC RECORD"
-            title="KNOWLEDGE"
-            accent="IN TRAINING"
-            copy="A focused academic path through computer science, machine learning and software engineering."
+            index=""
+            eyebrow=""
+            title="LEARNING"
+            accent="JOURNEY"
+            copy="A focused academic path through years."
           />
           <div className="academy-record">
             <div className="academy-symbol">
-              <span>PCU</span>
+              <img src="/assets/pcu-logo.svg" alt="PCU Logo" />
             </div>
             <div className="academy-main">
               <span>ACTIVE ACADEMY RECORD</span>
@@ -824,6 +820,12 @@ function App() {
                   "Data Structures & Algorithms",
                   "Python Programming",
                   "Database Management Systems",
+                  "Applied Statistical Techniques",
+                  "Java Programming",
+                  "Digital Image Processing",
+                  "Artificial Intelligence",
+                  "Computational Theory",
+                  "Networking"
                 ].map((course) => (
                   <span key={course}>{course}</span>
                 ))}
@@ -832,14 +834,74 @@ function App() {
             <div className="academy-stats">
               <div>
                 <small>CURRENT CGPA</small>
-                <b>10.0</b>
+                <b>9.89</b>
                 <span>/ 10.0</span>
               </div>
               <div>
                 <small>EXPECTED GRADUATION</small>
                 <strong>AUGUST 2028</strong>
               </div>
-              <div className="academy-rank">UNIVERSITY RANK 1 // SEM 1–3</div>
+              <div className="academy-rank">UNIVERSITY RANK 1 </div>
+            </div>
+          </div>
+          <br></br>
+          <div className="academy-record">
+            <div className="academy-symbol">
+              <img src="/assets/novel-logo.png" alt="Novel Jr. College of Science & Commerce Logo" />
+            </div>
+            <div className="academy-main">
+              <h3>Novel Junior College of Science & Commerce</h3>
+              <p>12th</p>
+              <strong>Higher Secondary Certificate, Maharashtra Board</strong>
+              <div className="coursework">
+                {[
+                  "Science"
+                ].map((course) => (
+                  <span key={course}>{course}</span>
+                ))}
+              </div>
+            </div>
+            <div className="academy-stats">
+              <div>
+                <small>Achieved Percentage</small>
+                <b>87.50</b>
+                <span>/ 100 %</span>
+              </div>
+              <div>
+                <small>COMPLETED</small>
+                <strong>APRIL 2024</strong>
+              </div>
+              <div className="academy-rank">COLLEGE RANK 5 </div>
+            </div>
+          </div>
+          <br></br>
+          <div className="academy-record">
+            <div className="academy-symbol">
+              <img src="/assets/snbp-logo.png" alt="SNBP International School Logo" />
+            </div>
+            <div className="academy-main">
+              <h3>SNBP International School, Morewadi</h3>
+              <p>Jr.KG - 10th </p>
+              <strong>Central Board of Secondary Education</strong>
+              <div className="coursework">
+                {[
+                  "Schooling"
+                ].map((course) => (
+                  <span key={course}>{course}</span>
+                ))}
+              </div>
+            </div>
+            <div className="academy-stats">
+              <div>
+                <small>Achieved Percentage</small>
+                <b>90.60</b>
+                <span>/ 100 %</span>
+              </div>
+              <div>
+                <small>COMPLETED</small>
+                <strong>APRIL 2022</strong>
+              </div>
+              <div className="academy-rank">TOP 30 ACHIEVER</div>
             </div>
           </div>
         </section>
@@ -847,12 +909,12 @@ function App() {
         <section id="contact" className="section contact-section">
           <div className="contact-grid">
             <div className="contact-copy">
-              <span className="data-label">08 // HOLO TRANSMISSION</span>
+              {/* <span className="data-label">08 // HOLO TRANSMISSION</span> */}
               <h2>
-                OPEN A<em>CHANNEL</em>
+                CONTACT<em>ME</em>
               </h2>
               <p>
-                Have a project, collaboration or opportunity in mind? Send a transmission and your
+                Have a project, collaboration or opportunity in mind? Send a message and your
                 default email client will prepare the message for delivery.
               </p>
               <div className="direct-channel">
@@ -880,11 +942,11 @@ function App() {
                 <small>ENCRYPTION: ACTIVE</small>
               </div>
               <label>
-                YOUR DESIGNATION
+                ENTER YOUR NAME
                 <input name="name" required autoComplete="name" placeholder="Enter your name" />
               </label>
               <label>
-                RETURN FREQUENCY
+                ENTER EMAIL ID
                 <input
                   name="email"
                   type="email"
@@ -894,7 +956,7 @@ function App() {
                 />
               </label>
               <label>
-                TRANSMISSION SUBJECT
+                ENTER SUBJECT
                 <input name="subject" required placeholder="What is this about?" />
               </label>
               <label>
@@ -922,14 +984,14 @@ function App() {
 
       <footer className="footer">
         <div className="brand">
-          <span className="brand-mark">P</span>
+          {/* <span className="brand-mark">P</span> */}
           <span>
-            <b>GALACTIC ARCHIVES</b>
+            <b>PARTH PETKAR</b>
             <small>PERSONAL RECORD // 2026</small>
           </span>
         </div>
         <p>Designed and engineered by Parth Petkar.</p>
-        <button onClick={() => scrollTo("home")}>RETURN TO ORBIT ↑</button>
+        <button onClick={() => scrollTo("home")}>RETURN TO HOME ↑</button>
       </footer>
 
       <div className={`droid-dock ${droidOpen ? "open" : ""}`}>
@@ -937,9 +999,9 @@ function App() {
           <div className="droid-menu">
             <span>BB UNIT // QUICK NAV</span>
             {[
-              ["MISSIONS", "projects"],
-              ["ABILITIES", "skills"],
-              ["TRANSMIT", "contact"],
+              ["PROJECTS", "projects"],
+              ["SKILLS", "skills"],
+              ["CONTACT", "contact"],
             ].map(([label, id]) => (
               <button key={id} onClick={() => scrollTo(id)}>
                 {label} <b>›</b>

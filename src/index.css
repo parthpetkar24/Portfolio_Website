@@ -1528,17 +1528,19 @@ button.brand {
   letter-spacing: 0.2em;
 }
 
+
+
 .section-heading h2 {
   margin: 7px 0 0;
   font-family: var(--display);
   font-size: clamp(46px, 6vw, 84px);
   font-weight: 600;
-  line-height: 0.88;
+  line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .section-heading h2 em {
-  display: block;
+  display: inline;
   color: transparent;
   font-style: normal;
   -webkit-text-stroke: 1px var(--accent);
