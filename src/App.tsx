@@ -1,65 +1,29 @@
 import { FormEvent, MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { JediTrainingGrounds } from "./components/skills/JediTrainingGrounds";
 import "./components/skills/skills.css";
+import {
+  allProjects,
+  galaxyCategories,
+  getOrbitalPosition,
+  GalaxyCategory,
+  ProjectItem,
+} from "./data/projectsData";
+import "./components/projects/projects.css";
+import { InternshipRoadmap } from "./components/experience/InternshipRoadmap";
+import "./components/experience/internships.css";
 
 const navItems = [
   ["01", "HOME", "home"],
   ["02", "ABOUT", "about"],
   ["03", "SKILLS", "skills"],
   ["04", "PROJECTS", "projects"],
-  ["05", "EXPERIENCE", "experience"],
+  ["05", "INTERNSHIPS", "experience"],
   ["06", "ACHIEVEMENTS", "achievements"],
   ["07", "EDUCATION", "education"],
   ["08", "CONTACT", "contact"],
 ];
 
-const projects = [
-  {
-    id: "GA-01",
-    name: "Library Management System",
-    type: "Software Engineering",
-    tech: ["Python", "Pandas", "CSV"],
-    problem:
-      "Manage book inventory, lending activity and borrower records reliably from a command line.",
-    solution:
-      "A CLI system with persistent CSV storage, issue and return tracking, borrower records, input validation and structured error handling.",
-    nodes: ["User Input", "Python CLI", "Validation", "Pandas", "CSV Storage"],
-    color: "#58d7ff",
-  },
-  {
-    id: "GA-02",
-    name: "Iris Flower Classification",
-    type: "Machine Learning",
-    tech: ["Python", "Scikit-learn", "Seaborn", "Matplotlib"],
-    problem: "Classify Iris flowers from measured botanical features.",
-    solution:
-      "A Logistic Regression model using preprocessing, a train-test split and model evaluation, with visual exploration of dataset patterns.",
-    nodes: ["Iris Data", "Preprocessing", "Train / Test", "Logistic Regression", "Evaluation"],
-    color: "#80f0c1",
-  },
-  {
-    id: "GA-03",
-    name: "Salary Prediction",
-    type: "Regression Analysis",
-    tech: ["Python", "Scikit-learn", "Multiple Linear Regression"],
-    problem: "Estimate employee salary from professional experience features.",
-    solution:
-      "A regression pipeline using correlation analysis, feature selection and scaling, evaluated with MAE, MSE and R² metrics.",
-    nodes: ["Experience Data", "Correlation", "Feature Selection", "Scaling", "MLR Model"],
-    color: "#f1cc72",
-  },
-  {
-    id: "GA-04",
-    name: "Car Price Prediction",
-    type: "Predictive Modelling",
-    tech: ["Python", "Scikit-learn", "Multiple Linear Regression"],
-    problem: "Estimate car prices using engine and performance metrics.",
-    solution:
-      "A predictive model applying feature selection, standardization and model evaluation techniques to improve prediction accuracy.",
-    nodes: ["Vehicle Data", "Feature Selection", "Standardization", "MLR Model", "Price Estimate"],
-    color: "#c199ff",
-  },
-];
+
 
 const honours = [
   {
@@ -89,119 +53,7 @@ const certificates = [
   "AI Tools & ChatGPT Workshop — be10x (Jan 2026)",
 ];
 
-export interface TimelineItem {
-  id: string;
-  year: string;
-  period: string;
-  role: string;
-  org: string;
-  category: "Internship" | "Research" | "Engineering" | "Academic";
-  location: string;
-  badge: string;
-  summary: string;
-  details: string[];
-  tech: string[];
-  status: "CURRENT MISSION" | "COMPLETED" | "UPCOMING";
-}
 
-// Easily editable dummy data for Section 5 timeline
-export const timelineData: TimelineItem[] = [
-  {
-    id: "tl-01",
-    year: "2026",
-    period: "JUN 2026 — AUG 2026",
-    role: "Data Science & ML Intern",
-    org: "Infotact Solutions",
-    category: "Internship",
-    location: "Pune, India · Hybrid",
-    badge: "MISSION // AUDIO FORENSICS",
-    summary:
-      "Engineered an end-to-end audio deepfake detection system (AcousticSpace) and developed graph neural network pipelines for supply chain disruption forecasting.",
-    details: [
-      "Built audio classification model leveraging PyTorch, Librosa spectral feature extraction and Hugging Face AST architectures.",
-      "Developed real-time graph intelligence pipeline connecting Neo4j, GNN embeddings and live WebSocket telemetry.",
-      "Served inference microservices with FastAPI and built reactive visual exploration dashboards in React.",
-    ],
-    tech: ["PyTorch", "AST", "FastAPI", "Neo4j", "GNNs", "React", "WebSockets"],
-    status: "CURRENT MISSION",
-  },
-  {
-    id: "tl-02",
-    year: "2026",
-    period: "JUN 2026 — JUL 2026",
-    role: "AI / ML Student Researcher",
-    org: "IEEE EMBS Pune Chapter",
-    category: "Research",
-    location: "Pune, India",
-    badge: "MISSION // CLINICAL AI",
-    summary:
-      "Designed and deployed SkinSenseAI, a dual-modal dermatology diagnostic platform combining deep computer vision with RAG assistant capabilities.",
-    details: [
-      "Trained EfficientNet-B3 visual classifier reaching 85.75% validation accuracy across 7 lesion categories.",
-      "Engineered gradient-boosted tabular clinical diagnostic model achieving 93.42% accuracy over 24 symptom profiles.",
-      "Implemented a LangChain and Groq conversational assistant powered by PostgreSQL and pgvector semantic retrieval.",
-    ],
-    tech: ["PyTorch", "XGBoost", "LangChain", "pgvector", "PostgreSQL", "FastAPI"],
-    status: "COMPLETED",
-  },
-  {
-    id: "tl-03",
-    year: "2025",
-    period: "NOV 2024 — MAR 2025",
-    role: "Full-Stack AI Project Lead",
-    org: "QueryForge Engineering Core",
-    category: "Engineering",
-    location: "PCU Open Innovation Labs",
-    badge: "MISSION // AGENTIC SYSTEMS",
-    summary:
-      "Architected an autonomous database diagnostics assistant that analyzes complex SQL queries, flags bottlenecks, and recommends optimized execution paths.",
-    details: [
-      "Formulated agentic reasoning workflows with Gemini LLMs and LangGraph state machines for query parse tree inspection.",
-      "Built multi-database connection telemetry pools across PostgreSQL and MySQL with Redis caching layer.",
-      "Streamlined diagnostics workflow, reducing typical database bottleneck analysis time by 42%.",
-    ],
-    tech: ["LangGraph", "Gemini API", "FastAPI", "PostgreSQL", "Redis", "React"],
-    status: "COMPLETED",
-  },
-  {
-    id: "tl-04",
-    year: "2024 — PRESENT",
-    period: "AUG 2024 — PRESENT",
-    role: "B.Tech in CSE — AI & Machine Learning",
-    org: "Pimpri Chinchwad University",
-    category: "Academic",
-    location: "Pune, India",
-    badge: "MISSION // ACADEMY DISTINCTION",
-    summary:
-      "Rank 1 academic scholar pursuing foundational and applied computer science with emphasis on neural networks, mathematical optimization and system design.",
-    details: [
-      "Rank 1 university standing with 9.89 / 10.0 CGPA across advanced engineering semesters.",
-      "Deep study in Object-Oriented Programming, Data Structures & Algorithms, Linear Algebra, and Calculus.",
-      "Authored open student code repositories for machine learning models and supervised data pipelines.",
-    ],
-    tech: ["Python", "C++", "DSA", "Scikit-learn", "Pandas", "Linear Algebra"],
-    status: "CURRENT MISSION",
-  },
-  {
-    id: "tl-05",
-    year: "2022 — 2024",
-    period: "JUN 2022 — MAY 2024",
-    role: "Higher Secondary Certificate (Science)",
-    org: "Novel Jr. College of Science & Commerce",
-    category: "Academic",
-    location: "Pune, India",
-    badge: "MISSION // FOUNDATIONS",
-    summary:
-      "Completed higher secondary science and mathematics curriculum with high distinction, building procedural coding and analytical fundamentals.",
-    details: [
-      "Graduated with 87.5% distinction in Higher Secondary Certificate examinations.",
-      "Concentration in Higher Mathematics, Modern Physics, and Procedural Programming.",
-      "Recognized in inter-school STEM algorithms and physics problem solving olympiads.",
-    ],
-    tech: ["Mathematics", "Physics", "C", "Algorithmic Logic"],
-    status: "COMPLETED",
-  },
-];
 
 function Icon({
   name,
@@ -272,12 +124,9 @@ function App() {
   const [soundOn, setSoundOn] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeProject, setActiveProject] = useState(0);
+  const [selectedGalaxyId, setSelectedGalaxyId] = useState<GalaxyCategory["id"]>("highlight");
+  const [isHyperspaceTransition, setIsHyperspaceTransition] = useState(false);
   const [formStatus, setFormStatus] = useState("");
-  const [timelineCategory, setTimelineCategory] = useState<string>("ALL");
-  const [expandedTimeline, setExpandedTimeline] = useState<Record<string, boolean>>({
-    "tl-01": true,
-    "tl-02": true,
-  });
   const cursorRef = useRef<HTMLDivElement>(null);
   const heroVisual = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -390,10 +239,6 @@ function App() {
     heroVisual.current.style.setProperty("--ry", "0deg");
   };
 
-  const toggleTimelineExpand = (id: string) => {
-    playInterfaceTone();
-    setExpandedTimeline((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -406,7 +251,26 @@ function App() {
     window.location.href = `mailto:parth.petkar2020@gmail.com?subject=${subject}&body=${body}`;
   };
 
-  const project = projects[activeProject];
+  const currentGalaxy = useMemo(
+    () => galaxyCategories.find((g) => g.id === selectedGalaxyId) || galaxyCategories[0],
+    [selectedGalaxyId],
+  );
+  const filteredProjects = useMemo(
+    () => allProjects.filter((p) => p.categories.includes(selectedGalaxyId)),
+    [selectedGalaxyId],
+  );
+  const project = filteredProjects[activeProject] || filteredProjects[0];
+
+  const handleGalaxySelect = (galaxyId: GalaxyCategory["id"]) => {
+    if (galaxyId === selectedGalaxyId) return;
+    playInterfaceTone();
+    setIsHyperspaceTransition(true);
+    setSelectedGalaxyId(galaxyId);
+    setActiveProject(0);
+    setTimeout(() => {
+      setIsHyperspaceTransition(false);
+    }, 320);
+  };
 
   return (
     <div className={`app ${darkSide ? "sith" : "jedi"}`}>
@@ -689,9 +553,18 @@ function App() {
           <JediTrainingGrounds
             soundOn={soundOn}
             onNavigateToProjects={(projectId) => {
-              const projIdx = projects.findIndex((p) => p.id === projectId);
-              if (projIdx !== -1) {
-                setActiveProject(projIdx);
+              const target = allProjects.find((p) => p.id === projectId);
+              if (target) {
+                let targetGalaxy = selectedGalaxyId;
+                if (!target.categories.includes(selectedGalaxyId)) {
+                  targetGalaxy = target.categories.includes("highlight")
+                    ? "highlight"
+                    : target.categories[0];
+                  setSelectedGalaxyId(targetGalaxy);
+                }
+                const list = allProjects.filter((p) => p.categories.includes(targetGalaxy));
+                const projIdx = list.findIndex((p) => p.id === projectId);
+                setActiveProject(projIdx !== -1 ? projIdx : 0);
                 scrollTo("projects");
               }
             }}
@@ -704,32 +577,94 @@ function App() {
             eyebrow="GALACTIC MISSIONS // FIELD OPERATIONS"
             title="SELECTED"
             accent="MISSIONS"
-            copy="Navigate the system map and open a classified mission record."
+            copy="Navigate the system map and open a classified mission record across planetary sectors."
           />
+
+          {/* Galaxy Astrogation Sector Selector */}
+          <div className="galaxy-selector-wrapper">
+            <div className="galaxy-selector-header">
+              <span className="galaxy-selector-tag">
+                <span className="galaxy-beacon-dot" />
+                ASTROGATION CHART // SELECT GALAXY CLUSTER
+              </span>
+              <span className="galaxy-sector-status">
+                ACTIVE SECTOR: <b>{currentGalaxy.sectorCode}</b>
+              </span>
+            </div>
+
+            <div className="galaxy-selector-bar" role="tablist" aria-label="Select Galaxy Sector">
+              {galaxyCategories.map((galaxy) => {
+                const isActive = selectedGalaxyId === galaxy.id;
+                const count = allProjects.filter((p) => p.categories.includes(galaxy.id)).length;
+                return (
+                  <button
+                    key={galaxy.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`galaxy-sector-btn ${isActive ? "active" : ""}`}
+                    style={{ "--galaxy-color": galaxy.themeColor } as React.CSSProperties}
+                    onClick={() => handleGalaxySelect(galaxy.id)}
+                    aria-label={`Enter ${galaxy.name} (${count} planetary systems)`}
+                  >
+                    <div className="sector-btn-meta">
+                      <span className="sector-num">{galaxy.shortName}</span>
+                      <span className="sector-count">{count} SYSTEMS</span>
+                    </div>
+                    <span className="sector-name">{galaxy.name}</span>
+                    <span className="sector-lore">{galaxy.loreName}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="mission-layout">
-            <div className="galaxy-map" aria-label="Project galaxy selector">
+            <div
+              className={`galaxy-map ${currentGalaxy.accentClass} ${
+                isHyperspaceTransition ? "galaxy-hyperspace-active" : ""
+              }`}
+              aria-label={`Project galaxy selector: ${currentGalaxy.name}`}
+            >
               <div className="galaxy-core" />
               <div className="system-orbit orbit-a" />
               <div className="system-orbit orbit-b" />
-              {projects.map((item, index) => (
-                <button
-                  key={item.id}
-                  className={`project-planet project-planet-${index + 1} ${activeProject === index ? "active" : ""}`}
-                  onClick={() => setActiveProject(index)}
-                  aria-label={`Open ${item.name}`}
-                >
-                  <span style={{ "--planet-color": item.color } as React.CSSProperties} />
-                  <small>{item.id}</small>
-                  <b>{item.name}</b>
-                </button>
-              ))}
-              <div className="map-caption">GALACTIC MAP // 04 SYSTEMS DETECTED</div>
+              {filteredProjects.map((item, index) => {
+                const pos = getOrbitalPosition(index, filteredProjects.length);
+                return (
+                  <button
+                    key={item.id}
+                    className={`project-planet project-planet-${index + 1} ${
+                      activeProject === index ? "active" : ""
+                    }`}
+                    style={
+                      {
+                        top: pos.top,
+                        left: pos.left,
+                        "--planet-color": item.color,
+                      } as React.CSSProperties
+                    }
+                    onClick={() => {
+                      playInterfaceTone();
+                      setActiveProject(index);
+                    }}
+                    aria-label={`Open ${item.name}`}
+                  >
+                    <span style={{ "--planet-color": item.color } as React.CSSProperties} />
+                    <small>{item.id}</small>
+                    <b>{item.name}</b>
+                  </button>
+                );
+              })}
+              <div className="map-caption">
+                {currentGalaxy.sectorCode} // 0{filteredProjects.length} SYSTEMS DETECTED
+              </div>
             </div>
 
             <article className="mission-brief">
               <div className="scanner" />
               <header>
-                <span>CLASSIFIED MISSION BRIEF</span>
+                <span>CLASSIFIED MISSION BRIEF // {currentGalaxy.shortName}</span>
                 <b>{project.id}</b>
               </header>
               <div className="mission-title">
@@ -763,21 +698,50 @@ function App() {
                 ))}
               </div>
               <footer>
-                <p>Repository and deployment links were not included in the supplied records.</p>
+                <div className="mission-links-container">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mission-link-btn"
+                      aria-label={`View ${project.name} on GitHub`}
+                    >
+                      <span>GITHUB REPO</span> <i>↗</i>
+                    </a>
+                  )}
+                  {project.liveDemoUrl && (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mission-link-btn demo-btn"
+                      aria-label={`View live telemetry of ${project.name}`}
+                    >
+                      <span>LIVE TELEMETRY</span> <i>↗</i>
+                    </a>
+                  )}
+                </div>
                 <div>
                   <button
-                    onClick={() =>
-                      setActiveProject((activeProject - 1 + projects.length) % projects.length)
-                    }
+                    onClick={() => {
+                      playInterfaceTone();
+                      setActiveProject(
+                        (activeProject - 1 + filteredProjects.length) % filteredProjects.length,
+                      );
+                    }}
                     aria-label="Previous mission"
                   >
                     ← PREV
                   </button>
                   <span>
-                    0{activeProject + 1} / 0{projects.length}
+                    0{activeProject + 1} / 0{filteredProjects.length}
                   </span>
                   <button
-                    onClick={() => setActiveProject((activeProject + 1) % projects.length)}
+                    onClick={() => {
+                      playInterfaceTone();
+                      setActiveProject((activeProject + 1) % filteredProjects.length);
+                    }}
                     aria-label="Next mission"
                   >
                     NEXT →
@@ -791,130 +755,12 @@ function App() {
         <section id="experience" className="section experience-section">
           <SectionHeading
             index="05"
-            eyebrow="CHRONICLE OF SERVICE // SERVICE RECORD"
-            title="TIMELINE OF"
-            accent="MISSIONS"
-            copy="An interactive chronological log of machine learning research, software engineering, and academic milestones."
+            eyebrow="CHRONICLE OF SERVICE // SECTOR INTERNSHIPS"
+            title="INTERNSHIP"
+            accent="EXPEDITIONS"
+            copy="A chronological astrogation roadmap of industry and research internships, engineering production systems and AI telemetry."
           />
-
-          {/* Timeline Category Filter Tabs */}
-          <div className="timeline-filter-bar" role="tablist" aria-label="Filter timeline missions">
-            {(["ALL", "Internship", "Research", "Engineering", "Academic"] as const).map((cat) => {
-              const count =
-                cat === "ALL"
-                  ? timelineData.length
-                  : timelineData.filter((item) => item.category === cat).length;
-              return (
-                <button
-                  key={cat}
-                  role="tab"
-                  aria-selected={timelineCategory === cat}
-                  className={`timeline-tab-btn ${timelineCategory === cat ? "active" : ""}`}
-                  onClick={() => {
-                    playInterfaceTone();
-                    setTimelineCategory(cat);
-                  }}
-                >
-                  <span>{cat.toUpperCase()}</span>
-                  <small>[{count}]</small>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Animated Interactive Timeline Container */}
-          <div className="animated-timeline-container">
-            {/* Glowing Central Laser Spine */}
-            <div className="timeline-laser-spine" aria-hidden="true">
-              <div className="timeline-pulse-beam" />
-            </div>
-
-            {/* Timeline Items Track */}
-            <div className="timeline-nodes-track">
-              {timelineData
-                .filter(
-                  (item) => timelineCategory === "ALL" || item.category === timelineCategory,
-                )
-                .map((item, index) => {
-                  const isExpanded = !!expandedTimeline[item.id];
-                  const isEven = index % 2 === 0;
-
-                  return (
-                    <div
-                      key={item.id}
-                      className={`timeline-row ${isEven ? "timeline-row-left" : "timeline-row-right"} ${isExpanded ? "expanded" : ""}`}
-                    >
-                      {/* Central Beacon Node */}
-                      <div className="timeline-node-beacon" aria-hidden="true">
-                        <span className="beacon-ring" />
-                        <span className="beacon-core">{index + 1 < 10 ? `0${index + 1}` : index + 1}</span>
-                      </div>
-
-                      {/* Content Card */}
-                      <article className="timeline-card">
-                        <header className="timeline-card-header">
-                          <div className="timeline-meta-row">
-                            <span className="timeline-badge">{item.badge}</span>
-                            <span className="timeline-period-pill">{item.period}</span>
-                            <span
-                              className={`timeline-status-pill ${item.status === "CURRENT MISSION" ? "status-active" : "status-complete"}`}
-                            >
-                              <i className="status-indicator-dot" />
-                              {item.status}
-                            </span>
-                          </div>
-
-                          <h3 className="timeline-role-title">{item.role}</h3>
-                          <div className="timeline-org-location">
-                            <strong className="timeline-org-name">{item.org}</strong>
-                            <span className="timeline-separator">·</span>
-                            <span className="timeline-location-text">{item.location}</span>
-                          </div>
-                        </header>
-
-                        <p className="timeline-summary-text">{item.summary}</p>
-
-                        {/* Expandable Details Section */}
-                        <div className={`timeline-expandable-logs ${isExpanded ? "open" : ""}`}>
-                          <div className="timeline-logs-inner">
-                            <h4 className="timeline-logs-heading">KEY ACHIEVEMENTS & CONTRIBUTIONS:</h4>
-                            <ul className="timeline-bullets-list">
-                              {item.details.map((detail, idx) => (
-                                <li key={idx}>
-                                  <span className="timeline-bullet-arrow">›</span>
-                                  <span>{detail}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-
-                        {/* Card Footer with Expand Toggle & Tech Chips */}
-                        <footer className="timeline-card-footer">
-                          <div className="timeline-tech-chips">
-                            {item.tech.map((t) => (
-                              <span key={t} className="timeline-tech-tag">
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-
-                          <button
-                            type="button"
-                            className="timeline-toggle-btn"
-                            onClick={() => toggleTimelineExpand(item.id)}
-                            aria-expanded={isExpanded}
-                          >
-                            <span>{isExpanded ? "COLLAPSE LOGS" : "MISSION LOGS"}</span>
-                            <Icon name="chevron" size={14} />
-                          </button>
-                        </footer>
-                      </article>
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
+          <InternshipRoadmap playSound={() => playInterfaceTone()} />
         </section>
 
         <section id="achievements" className="section honours-section">

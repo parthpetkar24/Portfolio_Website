@@ -1,0 +1,660 @@
+/* ==========================================================================
+   INTERNSHIP HORIZONTAL ROADMAP // EXPEDITION SERPENTINE CORRIDOR
+   ========================================================================== */
+
+.internship-roadmap-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Telemetry Header Bar
+   -------------------------------------------------------------------------- */
+.roadmap-telemetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(5, 17, 26, 0.75);
+  border: 1px solid var(--line);
+  padding: 12px 20px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(8px);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.telemetry-info-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.telemetry-radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: radarPulse 2s infinite ease-in-out;
+}
+
+@keyframes radarPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8); opacity: 0.4; }
+}
+
+.telemetry-label {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.telemetry-vector-track {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.telemetry-vector-track b {
+  color: var(--text);
+  background: var(--accent-dim);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.turn-glyph {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Serpentine Roadmap Grid & Rows
+   -------------------------------------------------------------------------- */
+.roadmap-serpentine-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.roadmap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.roadmap-slot {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal Laser Conduits
+   -------------------------------------------------------------------------- */
+.horizontal-laser-conduit {
+  position: relative;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.laser-track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--line);
+  box-shadow: 0 0 6px rgba(88, 215, 255, 0.15);
+}
+
+.laser-traveling-pulse {
+  position: absolute;
+  top: 50%;
+  margin-top: -2px;
+  height: 4px;
+  width: 28px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow:
+    0 0 10px var(--accent),
+    0 0 20px var(--accent);
+  z-index: 2;
+}
+
+.pulse-right {
+  animation: laserFlowRight 2.2s infinite ease-in-out;
+}
+
+.pulse-left {
+  animation: laserFlowLeft 2.2s infinite ease-in-out;
+}
+
+@keyframes laserFlowRight {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 28px); opacity: 0; }
+}
+
+@keyframes laserFlowLeft {
+  0% { right: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { right: calc(100% - 28px); opacity: 0; }
+}
+
+.conduit-arrow-indicator {
+  position: relative;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  display: flex;
+  gap: 2px;
+  text-shadow: 0 0 8px var(--accent);
+  margin-bottom: 2px;
+}
+
+.conduit-label {
+  position: absolute;
+  bottom: -4px;
+  font-family: var(--mono);
+  font-size: 6.5px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Serpentine S-Turn Elbow Connector (Turns down at right edge)
+   -------------------------------------------------------------------------- */
+.roadmap-elbow-connector {
+  position: relative;
+  height: 64px;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: clamp(100px, 25%, 300px);
+  margin: -6px 0;
+  z-index: 4;
+}
+
+.elbow-bracket-line {
+  position: absolute;
+  right: clamp(120px, 25%, 310px);
+  top: -8px;
+  bottom: -8px;
+  width: 60px;
+  border-right: 2px solid var(--accent);
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow:
+    0 0 14px var(--accent-dim),
+    inset 0 0 10px rgba(88, 215, 255, 0.05);
+}
+
+.elbow-laser-glow {
+  position: absolute;
+  inset: -1px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  filter: blur(3px);
+  background: transparent;
+  border-right: 2px solid var(--accent-bright);
+}
+
+.elbow-pulse-beam {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 10px var(--accent);
+  animation: elbowBeamTravel 2s infinite ease-in-out;
+}
+
+@keyframes elbowBeamTravel {
+  0% { top: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: calc(100% - 20px); opacity: 0; }
+}
+
+.elbow-telemetry-stamp {
+  position: absolute;
+  right: clamp(190px, 30%, 380px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.elbow-code {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.elbow-direction {
+  font-family: var(--mono);
+  font-size: 6.5px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   Roadmap Station Card Styling
+   -------------------------------------------------------------------------- */
+.roadmap-card {
+  position: relative;
+  background: rgba(6, 19, 32, 0.82);
+  border: 1px solid var(--line);
+  padding: 20px 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+.roadmap-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.roadmap-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: rgba(8, 25, 42, 0.92);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    0 0 20px var(--accent-dim);
+}
+
+.card-current {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.card-current::before {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+/* Card Header */
+.roadmap-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.station-beacon-badge {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.beacon-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-dim);
+  box-shadow: 0 0 12px var(--accent-dim);
+  transition: transform 0.3s ease;
+}
+
+.roadmap-card:hover .beacon-ring {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px var(--accent);
+}
+
+.card-current .beacon-ring {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+}
+
+.beacon-number {
+  position: relative;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.roadmap-meta-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.roadmap-tag-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roadmap-badge-text {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.card-current .roadmap-badge-text {
+  color: #22c55e;
+}
+
+.roadmap-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.status-current {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.status-done {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+
+.status-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.8s infinite;
+}
+
+.roadmap-period-pill {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* Card Body */
+.roadmap-card-body {
+  margin-bottom: 14px;
+}
+
+.roadmap-role-title {
+  margin: 0 0 4px 0;
+  font-family: var(--display);
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+
+.roadmap-org-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.roadmap-org-name {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.card-current .roadmap-org-name {
+  color: #22c55e;
+}
+
+.roadmap-separator {
+  opacity: 0.5;
+}
+
+.roadmap-location {
+  letter-spacing: 0.04em;
+}
+
+.roadmap-summary {
+  margin: 0 0 10px 0;
+  color: #9bb0be;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* Expandable Drawer */
+.roadmap-logs-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+.roadmap-logs-drawer.open {
+  max-height: 300px;
+  opacity: 1;
+}
+
+.roadmap-logs-inner {
+  padding: 12px 0 6px;
+  border-top: 1px dashed var(--line);
+  margin-top: 6px;
+}
+
+.roadmap-logs-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.roadmap-bullets-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roadmap-bullets-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b5ceda;
+}
+
+.bullet-laser-arrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+/* Card Footer */
+.roadmap-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+
+.roadmap-tech-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.roadmap-tech-tag {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  padding: 2.5px 7px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.roadmap-tech-tag.extra {
+  opacity: 0.7;
+}
+
+.roadmap-expand-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.roadmap-expand-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-dim);
+}
+
+.toggle-chevron {
+  font-style: normal;
+  font-size: 9px;
+  transition: transform 0.25s ease;
+}
+
+.toggle-chevron.up {
+  transform: rotate(180deg);
+}
+
+/* Bottom Telemetry */
+.roadmap-footer-telemetry {
+  text-align: center;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.footer-status-mark {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .roadmap-serpentine-container {
+    gap: 20px;
+  }
+
+  .roadmap-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .row-rtl {
+    flex-direction: column;
+  }
+
+  /* Hide the horizontal laser and S-turn on mobile */
+  .horizontal-laser-conduit,
+  .roadmap-elbow-connector {
+    display: none;
+  }
+
+  .roadmap-slot {
+    width: 100%;
+  }
+
+  /* Render a clean connecting laser line on mobile */
+  .roadmap-slot:not(:last-child)::after {
+    content: "↓";
+    display: block;
+    text-align: center;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 14px;
+    margin: 6px 0;
+    text-shadow: 0 0 8px var(--accent);
+  }
+}
