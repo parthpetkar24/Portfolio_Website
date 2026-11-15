@@ -4,13 +4,13 @@ import "./components/skills/skills.css";
 
 const navItems = [
   ["01", "HOME", "home"],
-  ["02", "ARCHIVES", "about"],
-  ["03", "ABILITIES", "skills"],
-  ["04", "MISSIONS", "projects"],
-  ["05", "HISTORY", "experience"],
-  ["06", "HONOURS", "achievements"],
-  ["07", "ACADEMY", "education"],
-  ["08", "TRANSMIT", "contact"],
+  ["02", "ABOUT", "about"],
+  ["03", "SKILLS", "skills"],
+  ["04", "PROJECTS", "projects"],
+  ["05", "EXPERIENCE", "experience"],
+  ["06", "ACHIEVEMENTS", "achievements"],
+  ["07", "EDUCATION", "education"],
+  ["08", "CONTACT", "contact"],
 ];
 
 const projects = [
