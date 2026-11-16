@@ -6,12 +6,7 @@ interface InternshipRoadmapProps {
 }
 
 export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound }) => {
-  const [expandedId, setExpandedId] = useState<Record<string, boolean>>({
-    "intern-01": false,
-    "intern-02": false,
-    "intern-03": false,
-    "intern-04": false,
-  });
+  const [expandedId, setExpandedId] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (id: string) => {
     if (playSound) playSound("click");
@@ -23,28 +18,43 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
   const station3 = internshipsData[2];
   const station4 = internshipsData[3];
 
-  const renderStationCard = (item: InternshipItem, flowNumber: number) => {
-    const isExpanded = !!expandedId[item.id];
-    const isCurrent = item.status === "CURRENT MISSION";
+  const getBadgeText = (item: InternshipItem) => {
+    if (item.badge) return item.badge;
+    const badgeMap: Record<string, string> = {
+      "01": "EXPEDITION // ML SYSTEMS",
+      "02": "EXPEDITION // DUAL-MODAL AI",
+      "03": "EXPEDITION // INTELLIGENCE GRAPH",
+      "04": "EXPEDITION // AUTONOMOUS ARCHITECTURE",
+    };
+    return badgeMap[item.stationNumber] || `EXPEDITION // STATION ${item.stationNumber}`;
+  };
+
+  const renderStationCard = (item: InternshipItem, fallbackNum: string) => {
+    const itemId = item.id || `intern-${item.stationNumber || fallbackNum}`;
+    const isExpanded = !!expandedId[itemId];
+    const isCurrent = item.status === "ACTIVE" || item.status === "CURRENT MISSION";
+    const badgeText = getBadgeText(item);
+    const techList = item.tech || [];
+    const detailsList = item.details || [];
 
     return (
       <article
-        key={item.id}
+        key={itemId}
         className={`roadmap-card ${isCurrent ? "card-current" : "card-complete"} ${
           isExpanded ? "card-expanded" : ""
         }`}
-        aria-label={`Internship station ${item.stationNumber}: ${item.role} at ${item.org}`}
+        aria-label={`Internship station ${item.stationNumber || fallbackNum}: ${item.role} at ${item.org}`}
       >
         {/* Top Beacon Header */}
         <div className="roadmap-card-header">
           <div className="station-beacon-badge">
             <span className="beacon-ring" />
-            <span className="beacon-number">{item.stationNumber}</span>
+            <span className="beacon-number">{item.stationNumber || fallbackNum}</span>
           </div>
 
           <div className="roadmap-meta-block">
             <div className="roadmap-tag-row">
-              <span className="roadmap-badge-text">{item.badge}</span>
+              <span className="roadmap-badge-text">{badgeText}</span>
               <span
                 className={`roadmap-status-pill ${
                   isCurrent ? "status-current" : "status-done"
@@ -74,7 +84,7 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
             <div className="roadmap-logs-inner">
               <span className="roadmap-logs-label">MISSION LOGS // FIELD DIRECTIVES</span>
               <ul className="roadmap-bullets-list">
-                {item.details.map((detail, idx) => (
+                {detailsList.map((detail, idx) => (
                   <li key={idx}>
                     <span className="bullet-laser-arrow">›</span>
                     <span>{detail}</span>
@@ -88,26 +98,78 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
         {/* Footer: Tech chips & Expand button */}
         <div className="roadmap-card-footer">
           <div className="roadmap-tech-chips">
-            {item.tech.slice(0, 4).map((tech) => (
+            {techList.slice(0, 4).map((tech) => (
               <span key={tech} className="roadmap-tech-tag">
                 {tech}
               </span>
             ))}
-            {item.tech.length > 4 && (
-              <span className="roadmap-tech-tag extra">+{item.tech.length - 4}</span>
+            {techList.length > 4 && (
+              <span className="roadmap-tech-tag extra">+{techList.length - 4}</span>
             )}
           </div>
 
           <button
             type="button"
             className="roadmap-expand-toggle"
-            onClick={() => toggleExpand(item.id)}
+            onClick={() => toggleExpand(itemId)}
             aria-expanded={isExpanded}
             aria-label={`${isExpanded ? "Collapse" : "Expand"} mission log for ${item.role}`}
           >
             <span>{isExpanded ? "COLLAPSE" : "DIRECTIVES"}</span>
             <i className={`toggle-chevron ${isExpanded ? "up" : "down"}`}>▾</i>
           </button>
+        </div>
+      </article>
+    );
+  };
+
+  const renderStandbyCard = () => {
+    return (
+      <article
+        key="intern-standby"
+        className="roadmap-card card-standby"
+        aria-label="Waypoint 04 standby for next engineering campaign"
+      >
+        <div className="roadmap-card-header">
+          <div className="station-beacon-badge standby-beacon">
+            <span className="beacon-ring standby-ring" />
+            <span className="beacon-number">04</span>
+          </div>
+
+          <div className="roadmap-meta-block">
+            <div className="roadmap-tag-row">
+              <span className="roadmap-badge-text standby-badge">
+                NEXT EXPEDITION // TRANSMISSION STANDBY
+              </span>
+              <span className="roadmap-status-pill status-standby">
+                <i className="status-dot standby-dot" />
+                AWAITING DISPATCH
+              </span>
+            </div>
+            <span className="roadmap-period-pill">SECTOR 04 // UPCOMING CAMPAIGN</span>
+          </div>
+        </div>
+
+        <div className="roadmap-card-body">
+          <h3 className="roadmap-role-title standby-title">Next Engineering Frontier</h3>
+          <div className="roadmap-org-row">
+            <strong className="roadmap-org-name standby-org">Target Coordinates</strong>
+            <span className="roadmap-separator">·</span>
+            <span className="roadmap-location">Full-Time / Research Vector</span>
+          </div>
+
+          <p className="roadmap-summary standby-summary">
+            Actively seeking software engineering, machine learning, and AI research opportunities. Ready to deploy production ML pipelines, multi-modal systems, and autonomous architectures.
+          </p>
+        </div>
+
+        <div className="roadmap-card-footer">
+          <div className="roadmap-tech-chips">
+            <span className="roadmap-tech-tag standby-tag">Open for Roles</span>
+            <span className="roadmap-tech-tag standby-tag">AI / ML Systems</span>
+            <span className="roadmap-tech-tag standby-tag">Full-Stack AI</span>
+          </div>
+          <span className="standby-status-indicator">TRANSMISSION ACTIVE</span>
         </div>
       </article>
     );
@@ -127,7 +189,7 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
           <span>VECTOR:</span>
           <b>01 → 02</b>
           <span className="turn-glyph">⤵ S-TURN</span>
-          <b>03 ← 04</b>
+          <b>03 ← {station4 ? "04" : "04 (STANDBY)"}</b>
         </div>
       </div>
 
@@ -135,7 +197,9 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
       <div className="roadmap-serpentine-container">
         {/* ROW 1: Moves Left-to-Right (Station 01 -> Station 02) */}
         <div className="roadmap-row row-ltr">
-          <div className="roadmap-slot slot-1">{renderStationCard(station1, 1)}</div>
+          <div className="roadmap-slot slot-1">
+            {station1 && renderStationCard(station1, "01")}
+          </div>
 
           {/* Horizontal Laser Conduit linking 01 -> 02 */}
           <div className="horizontal-laser-conduit conduit-right" aria-hidden="true">
@@ -149,27 +213,31 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
             <span className="conduit-label">HYPERLANE 01 → 02</span>
           </div>
 
-          <div className="roadmap-slot slot-2">{renderStationCard(station2, 2)}</div>
-        </div>
-
-        {/* SERPENTINE S-TURN: Turns down at the right end of viewport */}
-        <div className="roadmap-elbow-connector" aria-hidden="true">
-          <div className="elbow-bracket-line">
-            <div className="elbow-laser-glow" />
-            <div className="elbow-pulse-beam" />
-          </div>
-          <div className="elbow-telemetry-stamp">
-            <span className="elbow-code">WAYPOINT CORRIDOR 02 ⤵ 03</span>
-            <span className="elbow-direction">REVERSE VECTOR LINK</span>
+          <div className="roadmap-slot slot-2">
+            {station2 && renderStationCard(station2, "02")}
           </div>
         </div>
 
-        {/* ROW 2: Reverses Right-to-Left (Station 03 <- Station 04) */}
+        {/* SERPENTINE S-TURN: Clean laser line directly connecting Station 02 down to Station 03 */}
+        <div className="roadmap-turn-corridor" aria-hidden="true">
+          <div className="turn-corridor-slot-left" />
+          <div className="turn-corridor-slot-mid" />
+          <div className="turn-corridor-slot-right">
+            <div className="vertical-laser-conduit">
+              <div className="laser-vertical-line" />
+              <div className="laser-traveling-pulse-down" />
+            </div>
+          </div>
+        </div>
+
+        {/* ROW 2: Reverses Right-to-Left (Station 03 <- Station 04 / Standby) */}
         <div className="roadmap-row row-rtl">
-          {/* Slot 4 on the Left */}
-          <div className="roadmap-slot slot-4">{renderStationCard(station4, 4)}</div>
+          {/* Slot 4 on the Left (Station 4 if available, or Standby Card) */}
+          <div className="roadmap-slot slot-4">
+            {station4 ? renderStationCard(station4, "04") : renderStandbyCard()}
+          </div>
 
-          {/* Horizontal Laser Conduit linking 03 <- 04 */}
+          {/* Horizontal Laser Conduit linking 03 <- 04 (Reverse Hyperlane) */}
           <div className="horizontal-laser-conduit conduit-left" aria-hidden="true">
             <div className="laser-track-line" />
             <div className="laser-traveling-pulse pulse-left" />
@@ -178,18 +246,22 @@ export const InternshipRoadmap: React.FC<InternshipRoadmapProps> = ({ playSound 
               <span>‹</span>
               <span>‹</span>
             </div>
-            <span className="conduit-label">REVERSE HYPERLANE 03 ← 04</span>
+            <span className="conduit-label">
+              REVERSE HYPERLANE 03 ← {station4 ? "04" : "04"}
+            </span>
           </div>
 
-          {/* Slot 3 on the Right */}
-          <div className="roadmap-slot slot-3">{renderStationCard(station3, 3)}</div>
+          {/* Slot 3 on the Right (Station 03 directly under Station 02) */}
+          <div className="roadmap-slot slot-3">
+            {station3 && renderStationCard(station3, "03")}
+          </div>
         </div>
       </div>
 
       {/* Bottom Track Milestone */}
       <div className="roadmap-footer-telemetry">
         <span className="footer-status-mark">
-          ◆ ALL 04 INTERNSHIP STATIONS VERIFIED ACROSS PRODUCTION & RESEARCH CODEBASES
+          ◆ ALL {internshipsData.length} ACTIVE INTERNSHIP EXPEDITIONS VERIFIED ACROSS RESEARCH & PRODUCTION CODEBASES
         </span>
       </div>
     </div>

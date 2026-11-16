@@ -186,87 +186,72 @@
 }
 
 /* --------------------------------------------------------------------------
-   Serpentine S-Turn Elbow Connector (Turns down at right edge)
+   Serpentine S-Turn Corridor (Turns down at right edge between Row 1 & Row 2)
    -------------------------------------------------------------------------- */
-.roadmap-elbow-connector {
-  position: relative;
-  height: 64px;
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
+.roadmap-turn-corridor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
   align-items: center;
-  padding-right: clamp(100px, 25%, 300px);
-  margin: -6px 0;
-  z-index: 4;
+  position: relative;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  z-index: 5;
 }
 
-.elbow-bracket-line {
-  position: absolute;
-  right: clamp(120px, 25%, 310px);
-  top: -8px;
-  bottom: -8px;
-  width: 60px;
-  border-right: 2px solid var(--accent);
-  border-top: 2px solid var(--accent);
-  border-bottom: 2px solid var(--accent);
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
-  box-shadow:
-    0 0 14px var(--accent-dim),
-    inset 0 0 10px rgba(88, 215, 255, 0.05);
+.turn-corridor-slot-left,
+.turn-corridor-slot-mid {
+  height: 100%;
 }
 
-.elbow-laser-glow {
-  position: absolute;
-  inset: -1px;
-  border-top-right-radius: 20px;
-  border-bottom-right-radius: 20px;
-  filter: blur(3px);
-  background: transparent;
-  border-right: 2px solid var(--accent-bright);
+.turn-corridor-slot-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  position: relative;
 }
 
-.elbow-pulse-beam {
+.vertical-laser-conduit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.laser-vertical-line {
   position: absolute;
   top: 0;
-  right: -3px;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--line);
+  box-shadow: 0 0 8px rgba(88, 215, 255, 0.35);
+}
+
+.laser-traveling-pulse-down {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   width: 4px;
-  height: 20px;
+  height: 22px;
   border-radius: 2px;
   background: #ffffff;
-  box-shadow: 0 0 10px var(--accent);
-  animation: elbowBeamTravel 2s infinite ease-in-out;
+  box-shadow:
+    0 0 10px var(--accent),
+    0 0 20px var(--accent);
+  z-index: 2;
+  animation: laserFlowDown 2s infinite ease-in-out;
 }
 
-@keyframes elbowBeamTravel {
+@keyframes laserFlowDown {
   0% { top: 0; opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { top: calc(100% - 20px); opacity: 0; }
-}
-
-.elbow-telemetry-stamp {
-  position: absolute;
-  right: clamp(190px, 30%, 380px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
-
-.elbow-code {
-  font-family: var(--mono);
-  font-size: 7.5px;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-  font-weight: 700;
-}
-
-.elbow-direction {
-  font-family: var(--mono);
-  font-size: 6.5px;
-  color: var(--muted);
-  letter-spacing: 0.1em;
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { top: calc(100% - 22px); opacity: 0; }
 }
 
 /* --------------------------------------------------------------------------
@@ -618,6 +603,65 @@
   letter-spacing: 0.1em;
 }
 
+/* Standby Card Styling (Waypoint 04 standby) */
+.card-standby {
+  border: 1px dashed rgba(88, 215, 255, 0.35);
+  background: rgba(4, 14, 24, 0.55);
+}
+
+.card-standby:hover {
+  border-color: var(--accent);
+  background: rgba(6, 20, 34, 0.75);
+}
+
+.standby-ring {
+  border-style: dashed;
+  border-color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.standby-badge {
+  color: var(--muted);
+}
+
+.status-standby {
+  color: var(--accent);
+  background: rgba(88, 215, 255, 0.08);
+  border: 1px dashed rgba(88, 215, 255, 0.35);
+}
+
+.standby-dot {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.standby-title {
+  color: #c5d9e5;
+}
+
+.standby-org {
+  color: var(--muted);
+}
+
+.standby-summary {
+  color: #7d96a6;
+  font-style: italic;
+}
+
+.standby-tag {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.standby-status-indicator {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
 /* --------------------------------------------------------------------------
    RESPONSIVE DESIGN (TABLET & MOBILE)
    -------------------------------------------------------------------------- */
@@ -636,8 +680,9 @@
     flex-direction: column;
   }
 
-  /* Hide the horizontal laser and S-turn on mobile */
+  /* Hide desktop laser conduits and turn corridor */
   .horizontal-laser-conduit,
+  .roadmap-turn-corridor,
   .roadmap-elbow-connector {
     display: none;
   }
