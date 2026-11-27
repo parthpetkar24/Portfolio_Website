@@ -29,12 +29,8 @@ export const TheForceDiscipline: React.FC<TheForceDisciplineProps> = ({
   return (
     <div className="jt-discipline-chamber the-force-chamber">
       <div className="jt-chamber-headline">
-        <span className="jt-chamber-code">{discipline.code}</span>
         <h3 className="jt-chamber-title">{discipline.title} // {discipline.subtitle}</h3>
         <p className="jt-chamber-desc">{discipline.description}</p>
-        <span className="jt-chamber-lore-hint">
-          ⚡ LIGHTSABER CALIBRATION MATRIX — SELECT A HILT TO IGNITE PLASMA BLADE
-        </span>
       </div>
 
       <div className="the-force-grid">
@@ -69,9 +65,6 @@ export const TheForceDiscipline: React.FC<TheForceDisciplineProps> = ({
                   </div>
                   <div className="lightsaber-text">
                     <span className="lightsaber-name">{tech.name}</span>
-                    <span className="lightsaber-lore-tag" style={{ color: tech.color }}>
-                      {tech.starWarsLore}
-                    </span>
                   </div>
                   <span className="lightsaber-status-indicator" style={{ backgroundColor: tech.color }}>
                     {isSelected ? "IGNITED" : "STANDBY"}

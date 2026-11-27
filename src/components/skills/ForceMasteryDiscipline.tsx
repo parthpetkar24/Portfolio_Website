@@ -326,7 +326,6 @@ export const ForceMasteryDiscipline: React.FC<ForceMasteryDisciplineProps> = ({
   return (
     <div className="jt-discipline-chamber force-mastery-chamber">
       <div className="jt-chamber-headline">
-        <span className="jt-chamber-code">{discipline.code}</span>
         <h3 className="jt-chamber-title">{discipline.title} // {discipline.subtitle}</h3>
         <p className="jt-chamber-desc">{discipline.description}</p>
         <span className="jt-chamber-lore-hint">

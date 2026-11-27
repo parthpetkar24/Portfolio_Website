@@ -130,15 +130,15 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                 <span className="holo-reticle-ring" />
                 <span className="holo-reticle-dot" />
               </div>
-              <h3 className="jt-overview-title">ENTER A TRAINING DISCIPLINE</h3>
+              <h3 className="jt-overview-title">VIEW SKILLS</h3>
               <p className="jt-overview-subtitle">
-                Select one of the five holographic sanctums below to ignite technical environments,
-                inspect neural topologies, astromech blueprints, and battle-tested engineering systems.
+                Select one of the five tabs below to ignite technical environments,
+                inspect neural topologies, blueprints, and engineering systems learned throughout years.
               </p>
             </div>
 
             {/* Five Interactive Holographic Portals */}
-            <div className="jt-portals-grid" role="region" aria-label="Five Training Discipline Portals">
+            <div className="jt-portals-grid" role="region" aria-label="Five Skills Tab">
               {disciplinesData.map((discipline, idx) => {
                 const isExplored = exploredIds.includes(discipline.id);
 
@@ -168,7 +168,7 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                     </div>
 
                     <div className="portal-header">
-                      <span className="portal-num">DISCIPLINE {discipline.number}</span>
+                      <span className="portal-num">CATEGORY {discipline.number}</span>
                       <span className="portal-status-badge">
                         {isExplored ? "LOGGED ✓" : "UNEXPLORED ○"}
                       </span>
@@ -178,13 +178,13 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                       <div className="portal-holo-aura" />
                       {/* Discipline Specific Iconic Hologram Preview */}
                       <div className="portal-holo-icon-stage">
-                        {discipline.id === "the-force" && (
+                        {discipline.id === "core" && (
                           <div className="portal-preview-lightsaber">
                             <div className="mini-saber-hilt" />
                             <div className="mini-saber-blade" />
                           </div>
                         )}
-                        {discipline.id === "force-mastery" && (
+                        {discipline.id === "ai_ml" && (
                           <div className="portal-preview-neural">
                             <span className="neural-node n1" />
                             <span className="neural-node n2" />
@@ -193,21 +193,21 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                             <div className="neural-conn-svg" />
                           </div>
                         )}
-                        {discipline.id === "droid-engineering" && (
+                        {discipline.id === "sde" && (
                           <div className="portal-preview-droid">
                             <div className="mini-droid-dome" />
                             <div className="mini-droid-torso" />
                             <div className="mini-droid-scanner" />
                           </div>
                         )}
-                        {discipline.id === "galactic-engineering" && (
+                        {discipline.id === "db" && (
                           <div className="portal-preview-bridge">
                             <div className="mini-destroyer-hull" />
                             <div className="mini-destroyer-bridge" />
                             <div className="mini-data-beam" />
                           </div>
                         )}
-                        {discipline.id === "mandalorian-armoury" && (
+                        {discipline.id === "tools" && (
                           <div className="portal-preview-armour">
                             <div className="mini-beskar-plate" />
                             <div className="mini-scan-laser" />
@@ -217,10 +217,8 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                     </div>
 
                     <div className="portal-content">
-                      <span className="portal-code">{discipline.code}</span>
                       <h4 className="portal-title">{discipline.title}</h4>
                       <strong className="portal-subtitle">{discipline.subtitle}</strong>
-                      <p className="portal-lore-sub">{discipline.loreSubtitle}</p>
                       <p className="portal-desc">{discipline.description}</p>
                     </div>
 
@@ -274,7 +272,7 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
 
             {/* Active Training Chamber */}
             <div className="jt-active-chamber-content">
-              {currentDiscipline.id === "the-force" && (
+              {currentDiscipline.id === "core" && (
                 <TheForceDiscipline
                   discipline={currentDiscipline}
                   selectedTech={selectedTech}
@@ -284,7 +282,7 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                 />
               )}
 
-              {currentDiscipline.id === "force-mastery" && (
+              {currentDiscipline.id === "ai_ml" && (
                 <ForceMasteryDiscipline
                   discipline={currentDiscipline}
                   selectedTech={selectedTech}
@@ -294,7 +292,7 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                 />
               )}
 
-              {currentDiscipline.id === "droid-engineering" && (
+              {currentDiscipline.id === "sde" && (
                 <DroidEngineeringDiscipline
                   discipline={currentDiscipline}
                   selectedTech={selectedTech}
@@ -304,7 +302,7 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                 />
               )}
 
-              {currentDiscipline.id === "galactic-engineering" && (
+              {currentDiscipline.id === "db" && (
                 <GalacticEngineeringDiscipline
                   discipline={currentDiscipline}
                   selectedTech={selectedTech}
@@ -314,7 +312,7 @@ export const JediTrainingGrounds: React.FC<JediTrainingGroundsProps> = ({
                 />
               )}
 
-              {currentDiscipline.id === "mandalorian-armoury" && (
+              {currentDiscipline.id === "tools" && (
                 <MandalorianArmouryDiscipline
                   discipline={currentDiscipline}
                   selectedTech={selectedTech}

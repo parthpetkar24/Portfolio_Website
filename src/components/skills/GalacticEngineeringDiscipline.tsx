@@ -32,7 +32,6 @@ export const GalacticEngineeringDiscipline: React.FC<GalacticEngineeringDiscipli
   return (
     <div className="jt-discipline-chamber galactic-engineering-chamber">
       <div className="jt-chamber-headline">
-        <span className="jt-chamber-code">{discipline.code}</span>
         <h3 className="jt-chamber-title">{discipline.title} // {discipline.subtitle}</h3>
         <p className="jt-chamber-desc">{discipline.description}</p>
         <span className="jt-chamber-lore-hint">
@@ -94,7 +93,6 @@ export const GalacticEngineeringDiscipline: React.FC<GalacticEngineeringDiscipli
                     <div className="sys-icon-container">{tech.icon(tech.color)}</div>
                     <div className="sys-info">
                       <h4 className="sys-name">{tech.name}</h4>
-                      <span className="sys-lore-tag">{tech.starWarsLore}</span>
                       <p className="sys-category-label">{tech.category}</p>
                     </div>
                   </div>

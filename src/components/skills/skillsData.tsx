@@ -15,7 +15,6 @@ export interface TechnologyItem {
   disciplineName: string;
   category: string;
   color: string;
-  starWarsLore: string;
   description: string;
   applications: string[];
   projects: ProjectReference[];
@@ -25,23 +24,19 @@ export interface TechnologyItem {
 export interface Discipline {
   id: string;
   number: string;
-  code: string;
   title: string;
   subtitle: string;
   description: string;
-  loreSubtitle: string;
   accentColor: string;
   technologies: TechnologyItem[];
 }
 
 export const disciplinesData: Discipline[] = [
   {
-    id: "the-force",
+    id:"core",
     number: "01",
-    code: "FORCE // CORE",
-    title: "THE FORCE",
+    title: "CORE PROGRAMMING LANGUAGES",
     subtitle: "Programming Languages",
-    loreSubtitle: "LIGHTSABER CALIBRATION CHAMBER",
     description:
       "Foundational languages that channel pure computational logic into high-performance algorithms, systems, and intelligence engines.",
     accentColor: "#22c55e",
@@ -50,18 +45,17 @@ export const disciplinesData: Discipline[] = [
         id: "python",
         name: "Python",
         shortName: "PY",
-        disciplineId: "the-force",
-        disciplineName: "THE FORCE",
+        disciplineId: "core",
+        disciplineName: "CORE PROGRAMMING",
         category: "Programming Language",
         color: "#22c55e",
-        starWarsLore: "JEDI CONSULAR EMERALD BLADE",
         description:
-          "The core lingua franca of modern artificial intelligence, deep learning, statistical modeling, and microservice engineering.",
+          "Python is a high-level, interpreted, general-purpose programming language known for its simple syntax, readability, and ease of learning. It supports multiple programming paradigms, including procedural, object-oriented, and functional programming. Python is widely used for software development, automation, data analysis, and Artificial Intelligence.",
         applications: [
-          "Deep learning model architectures with PyTorch & Librosa",
-          "Multiple linear regression and classification with Scikit-learn",
-          "Automated CLI systems with persistent CSV processing and Pandas",
-          "REST API microservices with FastAPI and Django",
+          "Artificial Intelligence (AI) and Machine Learning: Used to develop intelligent systems, predictive models, chatbots, and recommendation systems using libraries like TensorFlow, PyTorch, and Scikit-learn.",
+          "Data Science and Data Analysis: Used for data manipulation, statistical analysis, and visualization using NumPy, Pandas, and Matplotlib",
+          "Web Development: Used to develop dynamic websites and web applications using frameworks like Django, Flask, and FastAPI",
+          "Automation and Scripting: Used to automate repetitive tasks such as file handling, report generation, and web scraping",
         ],
         projects: [
           {
@@ -94,13 +88,12 @@ export const disciplinesData: Discipline[] = [
         id: "cpp",
         name: "C++",
         shortName: "C++",
-        disciplineId: "the-force",
-        disciplineName: "THE FORCE",
+        disciplineId: "core",
+        disciplineName: "CORE PROGRAMMING",
         category: "Programming Language",
         color: "#00e5ff",
-        starWarsLore: "JEDI GUARDIAN CERULEAN BLADE",
         description:
-          "High-performance, resource-constrained systems programming with strong object-oriented principles, low-level memory control, and algorithmic speed.",
+          "C++ is a high-level, general-purpose, compiled programming language developed by Bjarne Stroustrup. It is an extension of the C programming language that supports procedural, object-oriented, and generic programming. C++ is known for its high performance, efficiency, memory management, and ability to develop complex software systems.",
         applications: [
           "Data Structures & Algorithms (Trees, Graphs, Heaps, Dynamic Programming)",
           "Object-Oriented Programming (Polymorphism, Inheritance, Encapsulation)",
@@ -127,13 +120,12 @@ export const disciplinesData: Discipline[] = [
         id: "java",
         name: "Java",
         shortName: "JV",
-        disciplineId: "the-force",
-        disciplineName: "THE FORCE",
+        disciplineId: "core",
+        disciplineName: "CORE PROGRAMMING",
         category: "Programming Language",
         color: "#a855f7",
-        starWarsLore: "JEDI SENTINEL AMETHYST BLADE",
         description:
-          "Enterprise object-oriented engineering with cross-platform byte-code execution, robust type systems, and multithreaded architecture.",
+          "Java is a high-level, object-oriented, class-based programming language developed by Sun Microsystems. It is platform-independent because Java programs run on the Java Virtual Machine (JVM). It is known for its security, portability, reliability, and reusability.",
         applications: [
           "Object-oriented software foundations and design patterns",
           "Modular application development with encapsulation and interfaces",
@@ -159,13 +151,12 @@ export const disciplinesData: Discipline[] = [
         id: "c-lang",
         name: "C",
         shortName: "C",
-        disciplineId: "the-force",
-        disciplineName: "THE FORCE",
+        disciplineId: "core",
+        disciplineName: "CORE PROGRAMMING",
         category: "Programming Language",
         color: "#eab308",
-        starWarsLore: "TEMPLE GUARD AMBER BLADE",
         description:
-          "The bedrock of modern computing: procedural architecture, direct pointer arithmetic, stack-heap memory layout, and systems programming.",
+          "C is a general-purpose, procedural, structured, and compiled programming language developed by Dennis Ritchie at Bell Laboratories. It is known for its simplicity, efficiency, portability, and low-level memory access. C is widely used for system programming and hardware-level applications.",
         applications: [
           "Procedural programming foundations and structured control flow",
           "Memory allocation, pointers, and memory-mapped buffers",
@@ -190,13 +181,12 @@ export const disciplinesData: Discipline[] = [
         id: "javascript",
         name: "JavaScript",
         shortName: "JS",
-        disciplineId: "the-force",
-        disciplineName: "THE FORCE",
+        disciplineId: "core",
+        disciplineName: "CORE PROGRAMMING",
         category: "Programming Language",
         color: "#f59e0b",
-        starWarsLore: "JEDI SENTINEL PLASMA BLADE",
         description:
-          "Event-driven asynchronous language driving interactive client-side web interfaces, reactive dashboards, and dynamic data visualizations.",
+          "JavaScript is a high-level, interpreted programming language primarily used to make web pages interactive and dynamic. It supports object-oriented, functional, and event-driven programming. JavaScript runs in web browsers and can also execute on servers using environments like Node.js.",
         applications: [
           "Asynchronous event-loop workflows and Promise orchestration",
           "DOM manipulation, custom cursor physics, and audio synthesized interfaces",
@@ -226,12 +216,10 @@ export const disciplinesData: Discipline[] = [
     ],
   },
   {
-    id: "force-mastery",
+    id:"ai_ml",
     number: "02",
-    code: "NEURAL // MATRIX",
     title: "FORCE MASTERY",
     subtitle: "AI & Machine Learning",
-    loreSubtitle: "HOLOGRAPHIC SYNAPTIC NEXUS",
     description:
       "Advanced neural networks, deep learning architectures, computer vision classifiers, and predictive intelligence that learn directly from complex data.",
     accentColor: "#38bdf8",
@@ -244,7 +232,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "FORCE MASTERY",
         category: "Deep Learning Framework",
         color: "#f97316",
-        starWarsLore: "SYNAPTIC TENSOR CORE",
         description:
           "Dynamic autograd tensor computation framework powering modern deep neural networks, transfer learning, and production inference pipelines.",
         applications: [
@@ -282,7 +269,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "FORCE MASTERY",
         category: "Machine Learning Framework",
         color: "#38bdf8",
-        starWarsLore: "PREDICTIVE ALGORITHMIC ARRAY",
         description:
           "Industry standard Python library for statistical machine learning, classical regression, multi-class classification, and feature engineering.",
         applications: [
@@ -326,7 +312,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "FORCE MASTERY",
         category: "AI Domain",
         color: "#60a5fa",
-        starWarsLore: "HOLOGRAPHIC OPTICAL SENSOR",
         description:
           "Extracting spatial feature hierarchies and diagnostic patterns from high-resolution imagery using modern deep convolutional networks.",
         applications: [
@@ -357,7 +342,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "FORCE MASTERY",
         category: "AI Domain",
         color: "#a78bfa",
-        starWarsLore: "GALACTIC TRANSLATOR MATRIX",
         description:
           "Conversational reasoning systems combining Large Language Models, Retrieval-Augmented Generation (RAG), and agentic workflows.",
         applications: [
@@ -395,7 +379,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "FORCE MASTERY",
         category: "Advanced Deep Learning",
         color: "#34d399",
-        starWarsLore: "GALACTIC TOPOLOGY ROUTING CORE",
         description:
           "Graph representation learning that passes neural messages along non-Euclidean graph topologies to predict node, edge, and system states.",
         applications: [
@@ -428,7 +411,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "FORCE MASTERY",
         category: "ML Engineering",
         color: "#fbbf24",
-        starWarsLore: "HOLOCRON TELEMETRY VERIFIER",
         description:
           "Rigorous validation methods to guarantee model generalization, prevent data leakage, and ensure accurate error quantification.",
         applications: [
@@ -459,12 +441,10 @@ export const disciplinesData: Discipline[] = [
     ],
   },
   {
-    id: "droid-engineering",
+    id:"sde",
     number: "03",
-    code: "DROID // DEV",
     title: "DROID ENGINEERING",
     subtitle: "Software Development",
-    loreSubtitle: "ASTROMECH WORKSTATION BLUEPRINT",
     description:
       "Modern web architecture, client-side rendering engines, asynchronous backend services, and real-time communication protocols.",
     accentColor: "#00e5ff",
@@ -477,7 +457,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "DROID ENGINEERING",
         category: "Frontend Architecture",
         color: "#00e5ff",
-        starWarsLore: "PRIMARY OPTICAL DOME & HUD",
         description:
           "Component-driven reactive user interface architecture with optimized virtual DOM reconciliation, concurrent hooks, and modular UI trees.",
         applications: [
@@ -516,7 +495,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "DROID ENGINEERING",
         category: "Frontend Architecture",
         color: "#3b82f6",
-        starWarsLore: "LOGIC COMPILER CO-PROCESSOR",
         description:
           "Strict structural type system enhancing JavaScript with compile-time type safety, automated refactoring, and deterministic contracts.",
         applications: [
@@ -547,7 +525,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "DROID ENGINEERING",
         category: "Backend Framework",
         color: "#10b981",
-        starWarsLore: "CENTRAL CHASSIS POWER CORE",
         description:
           "High-level Python web framework encouraging clean design, battery-included ORM security, authentication, and RESTful APIs.",
         applications: [
@@ -578,7 +555,7 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "DROID ENGINEERING",
         category: "Backend Framework",
         color: "#06b6d4",
-        starWarsLore: "SUB-LIGHT INFERENCE ENGINE",
+
         description:
           "Modern high-performance asynchronous API framework built on Starlette and Pydantic, ideal for serving live machine learning inference.",
         applications: [
@@ -615,7 +592,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "DROID ENGINEERING",
         category: "Protocols & Networking",
         color: "#8b5cf6",
-        starWarsLore: "COMMS TRANSCEIVER COMM-LINK",
         description:
           "Full-duplex persistent communication channels over a single TCP connection, streaming continuous telemetry and updates with minimal latency.",
         applications: [
@@ -646,7 +622,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "DROID ENGINEERING",
         category: "Frontend Styling & Semantics",
         color: "#ec4899",
-        starWarsLore: "HULL PLATING & CYBERNETIC ARMOUR",
         description:
           "Semantic document structuring coupled with utility-first modern CSS engines for responsive, GPU-accelerated cybernetic design systems.",
         applications: [
@@ -672,12 +647,10 @@ export const disciplinesData: Discipline[] = [
     ],
   },
   {
-    id: "galactic-engineering",
+    id:"db",
     number: "04",
-    code: "GALAXY // INFRA",
     title: "GALACTIC ENGINEERING",
     subtitle: "Databases & Infrastructure",
-    loreSubtitle: "STAR DESTROYER COMMAND BRIDGE",
     description:
       "Enterprise relational data vaults, graph relationship topologies, high-speed memory caches, and containerized deployment pipelines.",
     accentColor: "#6366f1",
@@ -690,7 +663,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "GALACTIC ENGINEERING",
         category: "Relational Database",
         color: "#3b82f6",
-        starWarsLore: "PRIMARY HYPERDRIVE DATA VAULT",
         description:
           "Advanced open-source relational database supporting ACID transactions, complex SQL queries, JSONB documents, and vector similarity via pgvector.",
         applications: [
@@ -727,7 +699,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "GALACTIC ENGINEERING",
         category: "Relational Database",
         color: "#0284c7",
-        starWarsLore: "FLEET ARCHIVE REGISTRY",
         description:
           "High-performance open-source relational database management system powering web backends with fast reads and proven reliability.",
         applications: [
@@ -758,7 +729,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "GALACTIC ENGINEERING",
         category: "Graph Database",
         color: "#00b4d8",
-        starWarsLore: "HYPERSPACE ROUTING GRAPH",
         description:
           "Native graph database storing interconnected entities as nodes and relationships, queried natively using the declarative Cypher language.",
         applications: [
@@ -791,7 +761,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "GALACTIC ENGINEERING",
         category: "In-Memory Cache & Store",
         color: "#ef4444",
-        starWarsLore: "SUB-LIGHT PLASMA BOOSTER",
         description:
           "In-memory data structure store used as a distributed cache, message broker, and fast key-value database for sub-millisecond lookups.",
         applications: [
@@ -822,7 +791,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "GALACTIC ENGINEERING",
         category: "DevOps & Version Control",
         color: "#f97316",
-        starWarsLore: "IMPERIAL COMM-LINK VAULT",
         description:
           "Distributed version control and collaborative cloud development platform managing branching strategies, code reviews, and releases.",
         applications: [
@@ -855,7 +823,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "GALACTIC ENGINEERING",
         category: "Data Processing Engine",
         color: "#14b8a6",
-        starWarsLore: "GALACTIC SURVEY TELEMETRY",
         description:
           "High-performance tabular data manipulation library providing DataFrames for ETL pipelines, filtering, aggregation, and persistent data storage.",
         applications: [
@@ -887,12 +854,10 @@ export const disciplinesData: Discipline[] = [
     ],
   },
   {
-    id: "mandalorian-armoury",
+    id:"tools",
     number: "05",
-    code: "ARMOURY // BESKAR",
     title: "MANDALORIAN ARMOURY",
     subtitle: "Tools & Development Workflow",
-    loreSubtitle: "BESKAR WEAPON & EQUIPMENT RACK",
     description:
       "Precision developer tools, cloud machine learning workbenches, terminal virtualization, and diagnostic instruments forged for high-velocity engineering.",
     accentColor: "#f59e0b",
@@ -905,7 +870,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "MANDALORIAN ARMOURY",
         category: "Development Cockpit",
         color: "#0284c7",
-        starWarsLore: "BESKAR HELMET HEADS-UP DISPLAY",
         description:
           "Primary integrated development environment configured with language servers, interactive debugging, linting, and Git management.",
         applications: [
@@ -937,7 +901,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "MANDALORIAN ARMOURY",
         category: "Cloud Experimentation",
         color: "#f59e0b",
-        starWarsLore: "GAUNTLET ACCELERATOR CORE",
         description:
           "Hosted cloud Jupyter notebook environment providing GPU acceleration for training deep neural networks and rapid prototyping.",
         applications: [
@@ -974,7 +937,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "MANDALORIAN ARMOURY",
         category: "Data Science Workbench",
         color: "#ea580c",
-        starWarsLore: "VAMBRACE SCHEMATIC ANALYZER",
         description:
           "Interactive literate computational environment combining live execution cells, markdown documentation, and inline visualizations.",
         applications: [
@@ -1005,7 +967,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "MANDALORIAN ARMOURY",
         category: "Systems & Scripting",
         color: "#10b981",
-        starWarsLore: "MANDALORIAN JETPACK PROPULSION",
         description:
           "Unix shell command-line environments, process management, shell scripting, and automation pipelines for reproducible deployments.",
         applications: [
@@ -1035,7 +996,6 @@ export const disciplinesData: Discipline[] = [
         disciplineName: "MANDALORIAN ARMOURY",
         category: "Workflow Utility",
         color: "#a855f7",
-        starWarsLore: "TACTICAL TARGETING RETICLE",
         description:
           "Visual Git workflow client streamlining branch management, staging hunks, synchronizing remotes, and reviewing pull request diffs.",
         applications: [

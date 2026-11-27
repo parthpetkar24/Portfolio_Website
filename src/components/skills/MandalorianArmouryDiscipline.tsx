@@ -35,7 +35,6 @@ export const MandalorianArmouryDiscipline: React.FC<MandalorianArmouryDiscipline
   return (
     <div className="jt-discipline-chamber mandalorian-armoury-chamber">
       <div className="jt-chamber-headline">
-        <span className="jt-chamber-code">{discipline.code}</span>
         <h3 className="jt-chamber-title">{discipline.title} // {discipline.subtitle}</h3>
         <p className="jt-chamber-desc">{discipline.description}</p>
         <span className="jt-chamber-lore-hint">
@@ -89,9 +88,6 @@ export const MandalorianArmouryDiscipline: React.FC<MandalorianArmouryDiscipline
                         <h4 className="gear-name">{tech.name}</h4>
                         <span className="gear-tier-badge">{tech.category}</span>
                       </div>
-                      <span className="gear-lore-designation" style={{ color: tech.color }}>
-                        ✦ {tech.starWarsLore}
-                      </span>
                     </div>
 
                     <div className="gear-selection-marker">

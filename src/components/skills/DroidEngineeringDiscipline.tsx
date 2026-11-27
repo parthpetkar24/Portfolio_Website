@@ -10,7 +10,7 @@ interface DroidEngineeringDisciplineProps {
   playSound?: (type?: string) => void;
 }
 
-type DroidLayer = "ALL" | "FRONTEND" | "BACKEND" | "PROTOCOLS";
+type DroidLayer = "ALL" | "FRONTEND" | "BACKEND" | "DATABASE";
 
 export const DroidEngineeringDiscipline: React.FC<DroidEngineeringDisciplineProps> = ({
   discipline,
@@ -45,7 +45,7 @@ export const DroidEngineeringDiscipline: React.FC<DroidEngineeringDisciplineProp
     if (activeLayer === "BACKEND") {
       return ["django", "fastapi"].includes(tech.id);
     }
-    if (activeLayer === "PROTOCOLS") {
+    if (activeLayer === "DATABASE") {
       return ["websockets"].includes(tech.id);
     }
     return true;
@@ -54,7 +54,6 @@ export const DroidEngineeringDiscipline: React.FC<DroidEngineeringDisciplineProp
   return (
     <div className="jt-discipline-chamber droid-engineering-chamber">
       <div className="jt-chamber-headline">
-        <span className="jt-chamber-code">{discipline.code}</span>
         <h3 className="jt-chamber-title">{discipline.title} // {discipline.subtitle}</h3>
         <p className="jt-chamber-desc">{discipline.description}</p>
         <span className="jt-chamber-lore-hint">
@@ -155,9 +154,9 @@ export const DroidEngineeringDiscipline: React.FC<DroidEngineeringDisciplineProp
               {/* LAYER 3: Comms & Protocol Bus (WebSockets / Networking) */}
               <g
                 className={`blueprint-part part-comms ${
-                  activeLayer === "PROTOCOLS" || activeLayer === "ALL" ? "highlighted" : "dimmed"
+                  activeLayer === "DATABASE" || activeLayer === "ALL" ? "highlighted" : "dimmed"
                 }`}
-                onClick={() => handleLayerSelect("PROTOCOLS")}
+                onClick={() => handleLayerSelect("DATABASE")}
               >
                 {/* Subspace Comms Antenna */}
                 <line x1="150" y1="75" x2="150" y2="20" stroke="#8b5cf6" strokeWidth="2" />
@@ -202,8 +201,8 @@ export const DroidEngineeringDiscipline: React.FC<DroidEngineeringDisciplineProp
             </button>
             <button
               type="button"
-              className={`layer-btn protocols ${activeLayer === "PROTOCOLS" ? "active" : ""}`}
-              onClick={() => handleLayerSelect("PROTOCOLS")}
+              className={`layer-btn protocols ${activeLayer === "DATABASE" ? "active" : ""}`}
+              onClick={() => handleLayerSelect("DATABASE")}
             >
               03 // COMMS ARRAY (NET)
             </button>

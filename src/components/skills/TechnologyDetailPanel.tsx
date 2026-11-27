@@ -38,9 +38,6 @@ export const TechnologyDetailPanel: React.FC<TechnologyDetailPanelProps> = ({
             {tech.icon(tech.color)}
           </div>
           <div className="jt-detail-title-text">
-            <span className="jt-detail-lore" style={{ color: tech.color }}>
-              ✦ {tech.starWarsLore}
-            </span>
             <h3 className="jt-detail-name">{tech.name}</h3>
             <span className="jt-detail-category-badge">{tech.category}</span>
           </div>
