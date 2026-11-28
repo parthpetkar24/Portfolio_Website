@@ -877,7 +877,7 @@ function App() {
           <br></br>
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src="/assets/snbp-logo.webp" alt="SNBP International School Logo" />
+              <img src="./assets/snbp-logo.webp" alt="SNBP International School Logo" />
             </div>
             <div className="academy-main">
               <h3>SNBP International School, Morewadi</h3>
