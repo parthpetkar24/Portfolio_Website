@@ -441,7 +441,7 @@ function App() {
               <div className="portrait-red" />
               <div className="portrait-grid" />
               <img
-                src="/parth-petkar.svg"
+                src="/parth-petkar.png"
                 alt="Parth Petkar"
                 width="678"
                 height="1116"
