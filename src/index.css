@@ -156,21 +156,13 @@ button.brand {
 .brand-mark {
   width: 36px;
   height: 36px;
-  display: grid;
-  place-items: center;
+  display: block;
+  object-fit: cover;
   border: 1px solid var(--accent);
-  color: var(--accent);
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 700;
-  transform: rotate(45deg);
+  border-radius: 6px;
   box-shadow:
     inset 0 0 14px var(--accent-dim),
     0 0 14px var(--accent-dim);
-}
-
-.brand-mark::first-letter {
-  transform: rotate(-45deg);
 }
 
 .brand > span:last-child {

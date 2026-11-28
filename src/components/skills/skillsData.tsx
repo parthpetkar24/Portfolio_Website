@@ -1,9 +1,7 @@
 import React from "react";
 
 export interface ProjectReference {
-  id: string;
   name: string;
-  role: string;
   summary: string;
 }
 
@@ -59,22 +57,40 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "GA-01",
+            name: "ClimatePulse",
+            summary: "A climate decision-support platform for air quality, adaptation scenarios, and emissions.",
+          },
+          {
+            name: "JustiAI : Legal Assistant",
+            summary: "A Multimodal, Agentic and Verifiable AI Legal Assistant for Indian Legal Research and Document Analysis.",
+          },
+          {
+            name: "SkinSenseAI Clinical Platform",
+            summary: "Dual-modal diagnostic system combining PyTorch computer vision with tabular gradient boosting.",
+          },
+          {
             name: "Library Management System",
-            role: "Backend & CLI Architect",
             summary: "Command-line book inventory and borrower ledger with persistent CSV transactions and error handling.",
           },
           {
-            id: "tl-01",
             name: "AcousticSpace Deepfake Forensics",
-            role: "Data Science & ML Intern",
             summary: "Audio deepfake detection model leveraging spectral feature extraction and AST transformer architectures.",
           },
           {
-            id: "tl-02",
-            name: "SkinSenseAI Clinical Platform",
-            role: "Student Researcher",
-            summary: "Dual-modal diagnostic system combining PyTorch computer vision with tabular gradient boosting.",
+            name: "AI Web Summariser",
+            summary: "Command-line agent that summarises content on given webapage and gives detailed information",
+          },
+          {
+            name: "Interactive Story Generators",
+            summary: "The repository name suggests a system for generating stories that branch based on user choices.",
+          },
+          {
+            name: "Machine Learning Models",
+            summary: "Different ML and AI models for real-case scenarios.",
+          },
+          {
+            name: "Backend Systmes",
+            summary: "FastAPI, Django backend systems.",
           },
         ],
         icon: (color = "#22c55e") => (
@@ -102,9 +118,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "acad-01",
-            name: "PCU Computer Science Engineering Core",
-            role: "Academic Distinction",
+            name: "Data Structures & Algorithms",
             summary: "Advanced implementations of linear and non-linear data structures, asymptotic complexity analysis, and algorithms.",
           },
         ],
@@ -133,9 +147,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "acad-02",
             name: "OOP & Architectural Systems",
-            role: "Developer",
             summary: "Class hierarchy modeling, exception handling frameworks, and structured application foundations.",
           },
         ],
@@ -164,9 +176,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-05",
             name: "Procedural Computing & Foundations",
-            role: "STEM Scholar",
             summary: "Fundamental procedural programming, bitwise logic, and mathematical algorithms during Higher Secondary Science distinction.",
           },
         ],
@@ -194,15 +204,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-03",
             name: "QueryForge Interactive Console",
-            role: "Frontend AI Lead",
             summary: "Engineered responsive query diagnostics interface displaying explain plans and real-time execution graphs.",
           },
           {
-            id: "port-01",
             name: "Galactic Archives Star Wars Portfolio",
-            role: "Lead Architect",
             summary: "Full interactive portfolio with 3D tilt tracking, audio synthesizers, holographic neural networks, and lightsaber mechanics.",
           },
         ],
@@ -218,7 +224,7 @@ export const disciplinesData: Discipline[] = [
   {
     id:"ai_ml",
     number: "02",
-    title: "FORCE MASTERY",
+    title: "AI & MACHINE LEARNING",
     subtitle: "AI & Machine Learning",
     description:
       "Advanced neural networks, deep learning architectures, computer vision classifiers, and predictive intelligence that learn directly from complex data.",
@@ -228,8 +234,8 @@ export const disciplinesData: Discipline[] = [
         id: "pytorch",
         name: "PyTorch",
         shortName: "TORCH",
-        disciplineId: "force-mastery",
-        disciplineName: "FORCE MASTERY",
+        disciplineId: "ai_ml",
+        disciplineName: "AI & MACHINE LEARNING",
         category: "Deep Learning Framework",
         color: "#f97316",
         description:
@@ -241,15 +247,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-01",
             name: "AcousticSpace Audio Forensics",
-            role: "ML Intern",
             summary: "Trained AST deep learning model with PyTorch and Librosa spectral features to detect synthetic voice clones.",
           },
           {
-            id: "tl-02",
             name: "SkinSenseAI Vision Classifier",
-            role: "Student Researcher",
             summary: "Trained deep vision model achieving 85.75% validation accuracy across 7 clinical dermatological classes.",
           },
         ],
@@ -265,8 +267,8 @@ export const disciplinesData: Discipline[] = [
         id: "scikit-learn",
         name: "Scikit-learn",
         shortName: "SKL",
-        disciplineId: "force-mastery",
-        disciplineName: "FORCE MASTERY",
+        disciplineId: "ai_ml",
+        disciplineName: "AI & MACHINE LEARNING",
         category: "Machine Learning Framework",
         color: "#38bdf8",
         description:
@@ -278,21 +280,15 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "GA-02",
             name: "Iris Flower Classification",
-            role: "ML Engineer",
             summary: "Implemented Logistic Regression pipeline with feature correlation, visual pair plots, and evaluation metrics.",
           },
           {
-            id: "GA-03",
             name: "Salary Prediction Pipeline",
-            role: "ML Engineer",
             summary: "Engineered Multiple Linear Regression model with feature standardization, evaluated with MAE, MSE, and R².",
           },
           {
-            id: "GA-04",
             name: "Car Price Regression Engine",
-            role: "ML Engineer",
             summary: "Built predictive pricing model applying multi-feature selection, normalization, and error minimization.",
           },
         ],
@@ -308,8 +304,8 @@ export const disciplinesData: Discipline[] = [
         id: "computer-vision",
         name: "Computer Vision",
         shortName: "CV",
-        disciplineId: "force-mastery",
-        disciplineName: "FORCE MASTERY",
+        disciplineId: "ai_ml",
+        disciplineName: "AI & MACHINE LEARNING",
         category: "AI Domain",
         color: "#60a5fa",
         description:
@@ -321,9 +317,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-02",
             name: "SkinSenseAI Visual Diagnostic",
-            role: "Researcher",
             summary: "Classified dermatological lesions across 7 disease categories using fine-tuned EfficientNet-B3 architectures.",
           },
         ],
@@ -338,8 +332,8 @@ export const disciplinesData: Discipline[] = [
         id: "nlp-llms",
         name: "NLP & LLM Systems",
         shortName: "LLM",
-        disciplineId: "force-mastery",
-        disciplineName: "FORCE MASTERY",
+        disciplineId: "ai_ml",
+        disciplineName: "AI & MACHINE LEARNING",
         category: "AI Domain",
         color: "#a78bfa",
         description:
@@ -351,15 +345,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-02",
             name: "SkinSenseAI Conversational Assistant",
-            role: "Lead Developer",
             summary: "Integrated LangChain and Groq LLMs backed by pgvector semantic retrieval for clinical question answering.",
           },
           {
-            id: "tl-03",
             name: "QueryForge Autonomous Agent",
-            role: "AI Lead",
             summary: "Designed agentic SQL diagnostic loops using Gemini and LangGraph state machines to detect query bottlenecks.",
           },
         ],
@@ -375,8 +365,8 @@ export const disciplinesData: Discipline[] = [
         id: "gnn",
         name: "Graph Neural Networks",
         shortName: "GNN",
-        disciplineId: "force-mastery",
-        disciplineName: "FORCE MASTERY",
+        disciplineId: "ai_ml",
+        disciplineName: "AI & MACHINE LEARNING",
         category: "Advanced Deep Learning",
         color: "#34d399",
         description:
@@ -388,9 +378,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-01",
             name: "Supply Chain Disruption Forecasting",
-            role: "ML Intern · Infotact",
             summary: "Engineered real-time graph intelligence pipeline connecting Neo4j graph nodes and GNN embeddings.",
           },
         ],
@@ -407,8 +395,8 @@ export const disciplinesData: Discipline[] = [
         id: "eval-metrics",
         name: "Model Evaluation & Preprocessing",
         shortName: "EVAL",
-        disciplineId: "force-mastery",
-        disciplineName: "FORCE MASTERY",
+        disciplineId: "ai_ml",
+        disciplineName: "AI & MACHINE LEARNING",
         category: "ML Engineering",
         color: "#fbbf24",
         description:
@@ -420,15 +408,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "GA-03",
             name: "Salary & Car Price Benchmarking",
-            role: "ML Engineer",
             summary: "Formulated rigorous evaluation pipelines measuring MAE and R² variance across regression models.",
           },
           {
-            id: "tl-02",
             name: "Clinical Diagnostic Accuracy Audit",
-            role: "Researcher",
             summary: "Achieved 93.42% diagnostic accuracy across 24 symptoms using gradient-boosted tabular pipelines.",
           },
         ],
@@ -443,7 +427,7 @@ export const disciplinesData: Discipline[] = [
   {
     id:"sde",
     number: "03",
-    title: "DROID ENGINEERING",
+    title: "SOFTWARE DEVELOPMENT",
     subtitle: "Software Development",
     description:
       "Modern web architecture, client-side rendering engines, asynchronous backend services, and real-time communication protocols.",
@@ -453,8 +437,8 @@ export const disciplinesData: Discipline[] = [
         id: "react",
         name: "React 19",
         shortName: "RCT",
-        disciplineId: "droid-engineering",
-        disciplineName: "DROID ENGINEERING",
+        disciplineId: "sde",
+        disciplineName: "SOFTWARE DEVELOPMENT",
         category: "Frontend Architecture",
         color: "#00e5ff",
         description:
@@ -466,15 +450,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-01",
             name: "AcousticSpace Live Telemetry Dashboard",
-            role: "Full-Stack ML Intern",
             summary: "Built reactive explorer dashboard in React rendering spectral audio heatmaps and classification confidence meters.",
           },
           {
-            id: "port-01",
             name: "Star Wars Galactic Archives UI",
-            role: "Lead Architect",
             summary: "Engineered high-performance portfolio featuring 3D perspective tilts, custom audio synthesizers, and Jedi training chambers.",
           },
         ],
@@ -491,8 +471,8 @@ export const disciplinesData: Discipline[] = [
         id: "typescript",
         name: "TypeScript",
         shortName: "TS",
-        disciplineId: "droid-engineering",
-        disciplineName: "DROID ENGINEERING",
+        disciplineId: "sde",
+        disciplineName: "SOFTWARE DEVELOPMENT",
         category: "Frontend Architecture",
         color: "#3b82f6",
         description:
@@ -504,9 +484,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "port-01",
             name: "Galactic Archives Engineering",
-            role: "Architect",
             summary: "Enforced strict TypeScript typing across all portfolio subsystems, navigation state, and timeline data structures.",
           },
         ],
@@ -521,8 +499,8 @@ export const disciplinesData: Discipline[] = [
         id: "django",
         name: "Django & DRF",
         shortName: "DJ",
-        disciplineId: "droid-engineering",
-        disciplineName: "DROID ENGINEERING",
+        disciplineId: "sde",
+        disciplineName: "SOFTWARE DEVELOPMENT",
         category: "Backend Framework",
         color: "#10b981",
         description:
@@ -534,9 +512,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-04",
             name: "University Enterprise Engineering",
-            role: "Backend Lead",
             summary: "Developed robust backend database applications with relational schemas, input validation, and secure authentication.",
           },
         ],
@@ -551,8 +527,8 @@ export const disciplinesData: Discipline[] = [
         id: "fastapi",
         name: "FastAPI",
         shortName: "FST",
-        disciplineId: "droid-engineering",
-        disciplineName: "DROID ENGINEERING",
+        disciplineId: "sde",
+        disciplineName: "SOFTWARE DEVELOPMENT",
         category: "Backend Framework",
         color: "#06b6d4",
 
@@ -565,15 +541,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-01",
             name: "AcousticSpace Real-Time Inference Microservice",
-            role: "ML Intern",
             summary: "Exposed audio classification pipeline over high-throughput FastAPI endpoints, streaming predictions in under 120ms.",
           },
           {
-            id: "tl-02",
             name: "SkinSenseAI Diagnostic API",
-            role: "Developer",
             summary: "Served dual-modal computer vision and tabular diagnostic models via async FastAPI backend.",
           },
         ],
@@ -588,8 +560,8 @@ export const disciplinesData: Discipline[] = [
         id: "websockets",
         name: "WebSockets & Real-Time APIs",
         shortName: "WS",
-        disciplineId: "droid-engineering",
-        disciplineName: "DROID ENGINEERING",
+        disciplineId: "sde",
+        disciplineName: "SOFTWARE DEVELOPMENT",
         category: "Protocols & Networking",
         color: "#8b5cf6",
         description:
@@ -601,9 +573,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-01",
             name: "AcousticSpace Live Telemetry",
-            role: "Engineer",
             summary: "Maintained WebSocket streams updating client UI with real-time confidence scores during continuous audio monitoring.",
           },
         ],
@@ -618,8 +588,8 @@ export const disciplinesData: Discipline[] = [
         id: "html-css",
         name: "HTML5 & Tailwind CSS",
         shortName: "HTML",
-        disciplineId: "droid-engineering",
-        disciplineName: "DROID ENGINEERING",
+        disciplineId: "sde",
+        disciplineName: "SOFTWARE DEVELOPMENT",
         category: "Frontend Styling & Semantics",
         color: "#ec4899",
         description:
@@ -631,9 +601,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "port-01",
             name: "Star Wars Jedi Portfolio Theme",
-            role: "Designer & Engineer",
             summary: "Crafted responsive Star Wars themed styling, lightsaber glow shaders, and interactive terminal consoles.",
           },
         ],
@@ -649,7 +617,7 @@ export const disciplinesData: Discipline[] = [
   {
     id:"db",
     number: "04",
-    title: "GALACTIC ENGINEERING",
+    title: "DATABASES & INFRASTRUCTURE",
     subtitle: "Databases & Infrastructure",
     description:
       "Enterprise relational data vaults, graph relationship topologies, high-speed memory caches, and containerized deployment pipelines.",
@@ -659,8 +627,8 @@ export const disciplinesData: Discipline[] = [
         id: "postgresql",
         name: "PostgreSQL",
         shortName: "PG",
-        disciplineId: "galactic-engineering",
-        disciplineName: "GALACTIC ENGINEERING",
+        disciplineId: "db",
+        disciplineName: "DATABASES & INFRASTRUCTURE",
         category: "Relational Database",
         color: "#3b82f6",
         description:
@@ -672,15 +640,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-02",
             name: "SkinSenseAI Semantic Knowledge Store",
-            role: "Database Engineer",
             summary: "Implemented PostgreSQL database with pgvector to index and query medical knowledge embeddings for RAG retrieval.",
           },
           {
-            id: "tl-03",
             name: "QueryForge Telemetry Analysis",
-            role: "Lead",
             summary: "Constructed database query analyzer pooling PostgreSQL telemetry for performance audit.",
           },
         ],
@@ -695,8 +659,8 @@ export const disciplinesData: Discipline[] = [
         id: "mysql",
         name: "MySQL",
         shortName: "MY",
-        disciplineId: "galactic-engineering",
-        disciplineName: "GALACTIC ENGINEERING",
+        disciplineId: "db",
+        disciplineName: "DATABASES & INFRASTRUCTURE",
         category: "Relational Database",
         color: "#0284c7",
         description:
@@ -708,9 +672,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-03",
             name: "QueryForge Multi-DB Diagnostic Core",
-            role: "Developer",
             summary: "Integrated MySQL connection pools into QueryForge to inspect query parse trees and index usage.",
           },
         ],
@@ -725,8 +687,8 @@ export const disciplinesData: Discipline[] = [
         id: "neo4j",
         name: "Neo4j",
         shortName: "N4J",
-        disciplineId: "galactic-engineering",
-        disciplineName: "GALACTIC ENGINEERING",
+        disciplineId: "db",
+        disciplineName: "DATABASES & INFRASTRUCTURE",
         category: "Graph Database",
         color: "#00b4d8",
         description:
@@ -738,9 +700,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-01",
             name: "Supply Chain Disruption Forecasting",
-            role: "ML Intern · Infotact",
             summary: "Constructed Neo4j graph of multi-tier supplier dependencies to uncover systemic single points of failure.",
           },
         ],
@@ -757,8 +717,8 @@ export const disciplinesData: Discipline[] = [
         id: "redis",
         name: "Redis",
         shortName: "RDS",
-        disciplineId: "galactic-engineering",
-        disciplineName: "GALACTIC ENGINEERING",
+        disciplineId: "db",
+        disciplineName: "DATABASES & INFRASTRUCTURE",
         category: "In-Memory Cache & Store",
         color: "#ef4444",
         description:
@@ -770,9 +730,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-03",
             name: "QueryForge Diagnostic Cache Layer",
-            role: "Backend Lead",
             summary: "Implemented Redis caching layer across database connection telemetry pools, slashing repeated query latency by 42%.",
           },
         ],
@@ -787,8 +745,8 @@ export const disciplinesData: Discipline[] = [
         id: "git-github",
         name: "Git & GitHub",
         shortName: "GIT",
-        disciplineId: "galactic-engineering",
-        disciplineName: "GALACTIC ENGINEERING",
+        disciplineId: "db",
+        disciplineName: "DATABASES & INFRASTRUCTURE",
         category: "DevOps & Version Control",
         color: "#f97316",
         description:
@@ -800,9 +758,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "all-01",
             name: "Production AI & Open Source Codebases",
-            role: "Repository Maintainer",
             summary: "Maintains structured Git workflows, version tags, and documentation across all open engineering repositories.",
           },
         ],
@@ -819,8 +775,8 @@ export const disciplinesData: Discipline[] = [
         id: "pandas",
         name: "Pandas & CSV Pipelines",
         shortName: "PD",
-        disciplineId: "galactic-engineering",
-        disciplineName: "GALACTIC ENGINEERING",
+        disciplineId: "db",
+        disciplineName: "DATABASES & INFRASTRUCTURE",
         category: "Data Processing Engine",
         color: "#14b8a6",
         description:
@@ -832,15 +788,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "GA-01",
             name: "Library Management System",
-            role: "Developer",
             summary: "Engineered persistent tabular storage engine in Python using Pandas for book cataloging and user activity tracking.",
           },
           {
-            id: "GA-03",
             name: "Predictive Dataset Preprocessing",
-            role: "ML Engineer",
             summary: "Processed and transformed multi-feature datasets for salary and vehicle price prediction models.",
           },
         ],
@@ -856,7 +808,7 @@ export const disciplinesData: Discipline[] = [
   {
     id:"tools",
     number: "05",
-    title: "MANDALORIAN ARMOURY",
+    title: "TOOLS & DEVELOPMENT",
     subtitle: "Tools & Development Workflow",
     description:
       "Precision developer tools, cloud machine learning workbenches, terminal virtualization, and diagnostic instruments forged for high-velocity engineering.",
@@ -866,8 +818,8 @@ export const disciplinesData: Discipline[] = [
         id: "vscode",
         name: "VS Code",
         shortName: "VSC",
-        disciplineId: "mandalorian-armoury",
-        disciplineName: "MANDALORIAN ARMOURY",
+        disciplineId: "tools",
+        disciplineName: "TOOLS & DEVELOPMENT",
         category: "Development Cockpit",
         color: "#0284c7",
         description:
@@ -879,9 +831,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "all-02",
             name: "Primary Engineering Cockpit",
-            role: "Lead Engineer",
             summary: "Daily engineering hub utilized for building all portfolio machine learning models, web services, and CLI tools.",
           },
         ],
@@ -897,8 +847,8 @@ export const disciplinesData: Discipline[] = [
         id: "google-colab",
         name: "Google Colab",
         shortName: "COLAB",
-        disciplineId: "mandalorian-armoury",
-        disciplineName: "MANDALORIAN ARMOURY",
+        disciplineId: "tools",
+        disciplineName: "TOOLS & DEVELOPMENT",
         category: "Cloud Experimentation",
         color: "#f59e0b",
         description:
@@ -910,15 +860,11 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "tl-02",
             name: "SkinSenseAI Deep Vision Prototyping",
-            role: "Researcher",
             summary: "Conducted GPU-accelerated transfer learning iterations with EfficientNet architectures.",
           },
           {
-            id: "tl-01",
             name: "AcousticSpace Audio Classifier Training",
-            role: "ML Intern",
             summary: "Trained transformer audio models using cloud GPU runtime and spectral data transforms.",
           },
         ],
@@ -933,8 +879,8 @@ export const disciplinesData: Discipline[] = [
         id: "jupyter",
         name: "Jupyter Notebooks",
         shortName: "JUP",
-        disciplineId: "mandalorian-armoury",
-        disciplineName: "MANDALORIAN ARMOURY",
+        disciplineId: "tools",
+        disciplineName: "TOOLS & DEVELOPMENT",
         category: "Data Science Workbench",
         color: "#ea580c",
         description:
@@ -946,9 +892,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "GA-02",
             name: "Iris & Regression Exploratory Workbooks",
-            role: "ML Developer",
             summary: "Documented complete ML experimentation workflows with Seaborn and Matplotlib visualization plots.",
           },
         ],
@@ -963,8 +907,8 @@ export const disciplinesData: Discipline[] = [
         id: "linux-bash",
         name: "Linux & Terminal",
         shortName: "BASH",
-        disciplineId: "mandalorian-armoury",
-        disciplineName: "MANDALORIAN ARMOURY",
+        disciplineId: "tools",
+        disciplineName: "TOOLS & DEVELOPMENT",
         category: "Systems & Scripting",
         color: "#10b981",
         description:
@@ -976,9 +920,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "GA-01",
             name: "CLI Systems & Pipeline Automation",
-            role: "Developer",
             summary: "Authored interactive command-line interfaces and procedural shell scripts for data pipelines.",
           },
         ],
@@ -992,8 +934,8 @@ export const disciplinesData: Discipline[] = [
         id: "github-desktop",
         name: "GitHub Desktop & Git CLI",
         shortName: "GHD",
-        disciplineId: "mandalorian-armoury",
-        disciplineName: "MANDALORIAN ARMOURY",
+        disciplineId: "tools",
+        disciplineName: "TOOLS & DEVELOPMENT",
         category: "Workflow Utility",
         color: "#a855f7",
         description:
@@ -1005,9 +947,7 @@ export const disciplinesData: Discipline[] = [
         ],
         projects: [
           {
-            id: "all-03",
             name: "Daily Collaborative Workflow",
-            role: "Engineer",
             summary: "Used across all research and software engineering repositories for disciplined version tracking.",
           },
         ],

@@ -64,41 +64,20 @@ export const TechnologyDetailPanel: React.FC<TechnologyDetailPanelProps> = ({
           </ul>
         </div>
 
-        {/* Verified Projects */}
+        {/* Projects */}
         <div className="jt-detail-section">
           <h5 className="jt-detail-section-title">
-            VERIFIED PROJECTS & IMPLEMENTATIONS ({tech.projects.length})
+            PROJECTS & IMPLEMENTATIONS ({tech.projects.length})
           </h5>
           <div className="jt-detail-projects-grid">
-            {tech.projects.map((proj) => (
-              <div key={proj.id} className="jt-detail-project-card">
-                <div className="jt-project-card-header">
-                  <span className="jt-project-id-badge" style={{ borderColor: tech.color, color: tech.color }}>
-                    {proj.id}
-                  </span>
-                  <span className="jt-project-role">{proj.role}</span>
-                </div>
-                <h6 className="jt-project-name">{proj.name}</h6>
-                <p className="jt-project-summary">{proj.summary}</p>
-                {onNavigateToProjects && proj.id.startsWith("GA-") && (
-                  <button
-                    type="button"
-                    className="jt-project-jump-link"
-                    onClick={() => onNavigateToProjects(proj.id)}
-                  >
-                    VIEW IN MISSIONS SECTION →
-                  </button>
-                )}
-              </div>
+            {tech.projects.map((proj, idx) => (
+              <p key={`${proj.name}-${idx}`} className="jt-detail-project-card">
+                <strong className="jt-project-name">{proj.name}</strong>
+                <span className="jt-project-summary"> — {proj.summary}</span>
+              </p>
             ))}
           </div>
         </div>
-      </div>
-
-      <div className="jt-detail-footer">
-        <span className="jt-footer-verified">
-          ✓ RECORD CROSS-VERIFIED WITH PORTFOLIO ARCHIVES & CODEBASES
-        </span>
       </div>
     </aside>
   );

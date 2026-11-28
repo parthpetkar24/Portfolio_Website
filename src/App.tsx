@@ -296,7 +296,7 @@ function App() {
 
       <header className="topbar">
         <button className="brand" onClick={() => scrollTo("home")} aria-label="Go to home">
-          
+          <img className="brand-mark" src="/initials.webp" alt="" width="36" height="36" />
           <span>
             <b>PARTH PETKAR</b>
             <small>PORTFOLIO</small>
@@ -441,7 +441,7 @@ function App() {
               <div className="portrait-red" />
               <div className="portrait-grid" />
               <img
-                src="/parth-petkar.png"
+                src="/parth-petkar.webp"
                 alt="Parth Petkar in a navy suit"
                 width="678"
                 height="1116"
@@ -483,7 +483,7 @@ function App() {
           <div className="archive-layout">
             <div className="archive-photo">
               <div className="photo-rings" />
-              <img src="/parth-petkar.png" alt="" loading="lazy" />
+              <img src="/parth-petkar.webp" alt="" loading="lazy" />
               {/* <div className="photo-label">ARCHIVE PORTRAIT // VERIFIED</div> */}
             </div>
             <div className="archive-copy">
@@ -847,7 +847,7 @@ function App() {
           <br></br>
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src="/assets/novel-logo.png" alt="Novel Jr. College of Science & Commerce Logo" />
+              <img src="/assets/novel-logo.webp" alt="Novel Jr. College of Science & Commerce Logo" />
             </div>
             <div className="academy-main">
               <h3>Novel Junior College of Science & Commerce</h3>
@@ -877,7 +877,7 @@ function App() {
           <br></br>
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src="/assets/snbp-logo.png" alt="SNBP International School Logo" />
+              <img src="/assets/snbp-logo.webp" alt="SNBP International School Logo" />
             </div>
             <div className="academy-main">
               <h3>SNBP International School, Morewadi</h3>
@@ -926,7 +926,7 @@ function App() {
                   <Icon name="github" /> GITHUB
                 </a>
                 <a
-                  href="https://linkedin.com/in/parth-petkar-a1b772324"
+                  href="https://linkedin.com/in/parth-v-petkar"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -990,7 +990,7 @@ function App() {
             <small>PERSONAL RECORD // 2026</small>
           </span>
         </div>
-        <p>Designed and engineered by Parth Petkar.</p>
+        <p>© {new Date().getFullYear()} Parth Petkar. Designed and engineered by Parth Petkar.</p>
         <button onClick={() => scrollTo("home")}>RETURN TO HOME ↑</button>
       </footer>
 
