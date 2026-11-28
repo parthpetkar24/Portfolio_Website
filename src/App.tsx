@@ -11,7 +11,6 @@ import {
 import "./components/projects/projects.css";
 import { InternshipRoadmap } from "./components/experience/InternshipRoadmap";
 import "./components/experience/internships.css";
-import schoolLogo from "./assets/snbp-logo.webp";
 
 const navItems = [
   ["01", "HOME", "home"],
@@ -878,7 +877,7 @@ function App() {
           <br></br>
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src={schoolLogo} alt="SNBP International School Logo" />
+              <img src="/assets/snbp-logo.webp" alt="SNBP International School Logo" />
             </div>
             <div className="academy-main">
               <h3>SNBP International School, Morewadi</h3>
