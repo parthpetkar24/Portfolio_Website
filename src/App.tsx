@@ -296,7 +296,7 @@ function App() {
 
       <header className="topbar">
         <button className="brand" onClick={() => scrollTo("home")} aria-label="Go to home">
-          <img className="brand-mark" src="/initials.svg" alt="" width="36" height="36" />
+          <img className="brand-mark" src="/initials.webp" alt="" width="36" height="36" />
           <span>
             <b>PARTH PETKAR</b>
             <small>PORTFOLIO</small>
@@ -441,7 +441,7 @@ function App() {
               <div className="portrait-red" />
               <div className="portrait-grid" />
               <img
-                src="/parth-petkar.png"
+                src="/parth-petkar.webp"
                 alt="Parth Petkar"
                 width="678"
                 height="1116"
@@ -483,7 +483,7 @@ function App() {
           <div className="archive-layout">
             <div className="archive-photo">
               <div className="photo-rings" />
-              <img src="/parth-petkar.svg" alt="" loading="lazy" />
+              <img src="/parth-petkar.webp" alt="" loading="lazy" />
               {/* <div className="photo-label">ARCHIVE PORTRAIT // VERIFIED</div> */}
             </div>
             <div className="archive-copy">
@@ -806,7 +806,7 @@ function App() {
           />
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src="/assets/pcu-logo.svg" alt="PCU Logo" />
+              <img src="/assets/pcu-logo.webp" alt="PCU Logo" />
             </div>
             <div className="academy-main">
               <span>ACTIVE ACADEMY RECORD</span>
@@ -847,7 +847,7 @@ function App() {
           <br></br>
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src="/assets/novel-logo.svg" alt="Novel Jr. College of Science & Commerce Logo" />
+              <img src="/assets/novel-logo.webp" alt="Novel Jr. College of Science & Commerce Logo" />
             </div>
             <div className="academy-main">
               <h3>Novel Junior College of Science & Commerce</h3>
@@ -877,7 +877,7 @@ function App() {
           <br></br>
           <div className="academy-record">
             <div className="academy-symbol">
-              <img src="/assets/snbp-logo.svg" alt="SNBP International School Logo" />
+              <img src="/assets/snbp-logo.webp" alt="SNBP International School Logo" />
             </div>
             <div className="academy-main">
               <h3>SNBP International School, Morewadi</h3>
