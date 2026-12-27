@@ -124,7 +124,7 @@ function App() {
   const [soundOn, setSoundOn] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [activeProject, setActiveProject] = useState(0);
-  const [selectedGalaxyId, setSelectedGalaxyId] = useState<GalaxyCategory["id"]>("highlight");
+  const [selectedGalaxyId, setSelectedGalaxyId] = useState<GalaxyCategory["id"]>("featured");
   const [isHyperspaceTransition, setIsHyperspaceTransition] = useState(false);
   const [formStatus, setFormStatus] = useState("");
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -553,8 +553,8 @@ function App() {
               if (target) {
                 let targetGalaxy = selectedGalaxyId;
                 if (!target.categories.includes(selectedGalaxyId)) {
-                  targetGalaxy = target.categories.includes("highlight")
-                    ? "highlight"
+                  targetGalaxy = target.categories.includes("featured")
+                    ? "featured"
                     : target.categories[0];
                   setSelectedGalaxyId(targetGalaxy);
                 }
@@ -608,7 +608,6 @@ function App() {
                       <span className="sector-count">{count} SYSTEMS</span>
                     </div>
                     <span className="sector-name">{galaxy.name}</span>
-                    <span className="sector-lore">{galaxy.loreName}</span>
                   </button>
                 );
               })}
